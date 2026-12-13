@@ -1,0 +1,11 @@
+{
+  "name": "youyang-dayou-cave",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.cjs 7187",
+    "dev": "node tools/serve.cjs 7187",
+    "bake": "node tools/bake.mjs",
+    "audit": "node tools/bake.mjs --audit"
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#0b1417">
+  <meta name="description" content="沿桃花溪，走进重庆酉阳桃花源的大酉洞。在浏览器里听溪水、看洞口天光，亲自走完约 180 米的洞中路。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="重庆酉阳桃花源 · 走进大酉洞">
+  <meta property="og:description" content="一段可以自己走的回乡路。沿桃花溪入洞，穿过木廊，在美池边看山。">
+  <meta property="og:url" content="https://cnsleepybear.github.io/youyang-taohuayuan/">
+  <meta property="og:image" content="https://cnsleepybear.github.io/youyang-taohuayuan/cover.jpg">
+  <meta property="og:image:alt" content="大酉洞内的临水木廊、薄雾与远处的洞口天光，WebGL 画面">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://cnsleepybear.github.io/youyang-taohuayuan/">
+  <title>桃花源 · 重庆酉阳大酉洞</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='5' width='32' height='32' fill='%23b9462c'/%3E%3Ctext x='4' y='24' font-size='24' fill='white'%3E桃%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./dayou/title.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./dayou/view.css">
+</head>
+<body data-mode="cover">
+  <svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mount" viewBox="0 0 58 34">
+      <path d="M1 25c6-2 10-10 13-9l3 2 9-12c2-2 3-2 5 1l8 11 4-4 12 11M8 26c8-1 13-7 18-13l3-6m-2 19 6-6 5 4m-16-4 3-4 4 3m-16 10h31m-22 3h14"/>
+      <circle cx="41" cy="7" r="3.5"/>
+    </symbol>
+    <symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="compress" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.75 7.25-3 6.5-6.5 3 3-6.5z"/><path fill="currentColor" d="m16 8-2.4 5.6-3.2-3.2z"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 36 20"><path d="M1 10h32m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="torch" viewBox="0 0 24 24"><path d="m4 20 2 1 8-8h3l4-4-6-6-4 4v3zM11 7l6 6M18 2l4 4"/></symbol>
+  </svg>
+  <main>
+    <canvas id="world" aria-label="沿桃花溪走过酉阳大酉洞" tabindex="0"></canvas>
+    <div id="shade"></div>
+    <div id="hud" hidden>
+      <header>
+        <div class="place"><svg><use href="#mount"/></svg>重庆 · 酉阳<i></i><span>大酉洞</span></div>
+        <button id="home" class="with-icon" title="返回首页 (Esc)"><svg><use href="#back"/></svg>返回</button>
+        <div class="tools">
+          <button id="flash" title="手电筒 (F)" aria-label="手电筒" aria-pressed="false"><svg><use href="#torch"/></svg></button>
+          <button id="photo" title="保存无界面照片 (P)" aria-label="保存照片"><svg><use href="#camera"/></svg></button>
+          <button id="sound" title="开启环境声 (M)" aria-label="环境声" aria-pressed="false"><svg><use href="#soundOff"/></svg></button>
+          <button id="settings" title="画面设置" aria-label="画面设置"><svg><use href="#tune"/></svg></button>
+          <button id="full" title="切换全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
+        </div>
+      </header>
+      <section id="heading">
+        <h1>桃花源<span aria-hidden="true">酉陽</span></h1>
+        <p>缘溪行，忘路之远近。</p>
+        <div class="actions">
+          <button id="start" class="primary">循溪入洞<svg><use href="#arrow"/></svg></button>
+          <button id="explore" class="with-icon"><svg><use href="#compass"/></svg>自由漫游</button>
+        </div>
+      </section>
+      <div id="travel">
+        <button id="toggle" class="round"><svg><use href="#pause"/></svg></button>
+        <span id="state">自动漫游</span>
+        <input type="range" step="0.1" min="-47.2" max="213" id="seek" aria-label="路线进度">
+        <button id="speed" title="调整行走速度">1×</button>
+      </div>
+      <nav aria-label="取景点">
+        <button id="station" aria-expanded="false" title="选择取景点">
+          <span id="spot"></span><b id="current">05</b><i></i><em>08</em>
+        </button>
+        <button id="prev" class="round" aria-label="上一个取景点"><svg><use href="#chev"/></svg></button>
+        <button id="next" class="round" aria-label="下一个取景点"><svg><use href="#chev"/></svg></button>
+        <div id="stops" hidden></div>
+      </nav>
+      <div id="joystick" hidden><div></div></div>
+    </div>
+    <div id="fade"></div>
+    <aside id="panel" aria-label="画面设置" hidden>
+      <div class="panel-title">画面设置<button class="round" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+      <label>画质<select id="quality"><option value="low">流畅</option><option value="high">高清</option><option value="ultra">超清</option></select></label>
+      <label>曝光<output for="ev"></output><input type="range" id="ev" min="-1.8" max="1.8" step=".1"></label>
+      <label>溪面雾气<output for="mist"></output><input type="range" id="mist" min="0" max="2" step=".05"></label>
+      <label>视角调整<output for="fov"></output><input type="range" id="fov" min="-14" max="22" step="1"></label>
+      <label>间接光照<input id="gi" type="checkbox"></label>
+      <label>体积光<input id="air" type="checkbox"></label>
+      <label>步行动作<input id="motion" type="checkbox"></label>
+      <button id="snap" class="primary"><svg><use href="#camera"/></svg>保存画面</button>
+      <div class="guide">W A S D 行走　拖动环顾　Shift 加速<br>空格 自动行走 / 暂停　F 手电筒<br>P 保存画面　H 隐藏界面　Esc 返回</div>
+      <button id="reset">恢复默认设置</button>
+    </aside>
+    <div id="notice" role="status"></div>
+    <div id="loader" role="status">
+      <svg><use href="#mount"/></svg>
+      <div class="title">桃花源</div>
+      <div id="line"><i></i></div><small id="message">初入酉阳</small>
+      <button id="retry" class="primary" hidden>重新载入</button>
+      <a href="film.mp4" class="watch">观看 32 秒短片 <span aria-hidden="true">▷</span></a>
+      <noscript>互动漫游需要开启 JavaScript</noscript>
+    </div>
+  </main>
+  <script type="module" src="./dayou/main.js"></script>
+</body>
+</html>
