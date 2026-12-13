@@ -34,7 +34,7 @@ export const pathX=s=>bank(s)-apron(s)-1.9+2.87*smooth(117,124.8,s)*(1-smooth(12
 export const shots=[
   {name:'桃源洞口',s:-41.2,x:-2.76,y:2.55,yaw:.069,pitch:.14,fov:62},
   {name:'问津亭',s:4,x:bank(4)-1.52,y:floor(4)+1.51,yaw:-.12,pitch:.09,fov:66},
-  {name:'大酉洞天',s:54,x:pathX(54),y:2.55,yaw:.09,pitch:.105,fov:64},
+  {...track(72.9),name:'大酉洞天'},
   {name:'太古藏书',s:99,x:bank(99)-.42,y:1.98,yaw:-.041,pitch:.076,fov:54},
   {name:'桃花溪',s:125.4,x:-1.16,y:2.20,yaw:-.12,pitch:.031,fov:51.5},
   {name:'豁然开朗',s:184,x:pathX(184),y:2.53,yaw:.12,pitch:.072,fov:57},

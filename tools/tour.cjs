@@ -49,7 +49,7 @@ const url='http://127.0.0.1:'+(Number(process.env.PORT)||7187)+'/';
       await click('home');await wait(870);
     }
     await click('next');await wait(950);
-    assert.equal(await page.locator('#current').innerText(),'06');
+    assert.equal(await page.locator('#current').innerText(),'04');
     await click('station');await page.locator('#stops button').nth(4).click();await wait(1000);
     await click('explore');assert.equal(await mode(),'free');
     if(mobile){

@@ -12,7 +12,7 @@ if(['low','high','ultra'].includes(params.get('q')))opts.quality=params.get('q')
 const canvas=$('world'),body=document.body,keys=new Set();
 const start=routeStart-6;
 const axes={x:0,y:0};
-let lastView, pipeline,ready=false,transitioning=false,mode='cover',index=4;
+let lastView, pipeline,ready=false,transitioning=false,mode='cover',index=2;
 let pose={...shots[index]},distance=pose.s,speed=1,bob=0,t=0,drive=0;
 let gazeX=0,gazeY=0,drag=null,stick=null,toastTimer,explicitHide=false,lastInteraction=0;
 const now=()=>performance.now()/1000;
@@ -181,7 +181,7 @@ function update(dt){
     camera.pitch+=.0035*Math.sin(t*.347);
     camera.y+=.015*Math.cos(t*.41);
   }
-  if(innerWidth/innerHeight<.86&&mode==='cover')camera.yaw+=index===4?.151:index===3?.081:0;
+  if(innerWidth/innerHeight<.86&&mode==='cover')camera.yaw+=index===4?.151:index===3?.081:index===2?-.036:0;
   lastView=camera;
   pipeline.draw(camera,dt);
 }
@@ -226,7 +226,7 @@ function configure(){
 function controls(){
   configure();
   $('start').onclick=go;
-  $('home').onclick=()=>jump(4,true);
+  $('home').onclick=()=>jump(2,true);
   $('explore').onclick=walk;
   $('toggle').onclick=toggleWalk;
   $('speed').onclick=()=>{
@@ -318,7 +318,7 @@ function controls(){
     if(e.code==='Escape'){
       if(!$('panel').hidden||!$('stops').hidden){closePanels();canvas.focus();wake();return}
       if(explicitHide){explicitHide=false;wake();return}
-      if(mode!=='cover')jump(4,true);
+      if(mode!=='cover')jump(2,true);
       return;
     }
     if(!$('panel').hidden||e.target.matches('select')||(e.target.matches('input')&&e.code.startsWith('Arrow')))return;

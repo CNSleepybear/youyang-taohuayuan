@@ -2,11 +2,13 @@
 
 [**在浏览器里走一遍**](https://cnsleepybear.github.io/youyang-taohuayuan/)　·　[观看 32 秒短片](https://cnsleepybear.github.io/youyang-taohuayuan/film.mp4)
 
-[![桃花溪上升起薄雾，临水木廊通向亮处](cover.jpg)](https://cnsleepybear.github.io/youyang-taohuayuan/)
+[![重庆酉阳桃花源 · 大酉洞，栈道暖灯与桃花溪雾](dayou-poster.jpg)](https://cnsleepybear.github.io/youyang-taohuayuan/)
 
 我最想带你看的，是快出洞时那一小段路。脚下是木板，身边是桃花溪。往前再走几步，山和水一下子就铺开了。
 
 我用 AI 辅助创作了这段家乡的 3D 漫游。点 **循溪入洞** 从洞外出发，也可以选 **自由漫游**，停在喜欢的地方听水声、拍照片。手机可拖动环顾，用左侧摇杆走动。支持 WebGL 2 的桌面浏览器效果最好。
+
+[查看无字横幅](cover.jpg)　·　[竖版海报](dayou-portrait.jpg)
 
 ## 在本机打开
 
