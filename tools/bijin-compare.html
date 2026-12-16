@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>{{region}} · {{kind}}</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--ink:#f5efdc;--dim:#b6c3b9;--brass:#eac690;--edge:#3d5148;background:#101f1b;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+body,h1,h2,p,figure{margin:0}body{padding:0 max(20px,3.2vw) 18px}button{background:none;color:inherit;font:inherit;border:none;padding:0;cursor:pointer}button:hover{color:var(--brass)}button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+header,footer,nav,#actions,.number{display:flex;align-items:center}header,footer{justify-content:space-between}header{height:69px;margin-bottom:24px;border-bottom:1px solid var(--edge)}h1{font:600 clamp(20px,1.65vw,33px) SimSun,serif;letter-spacing:.12em}header small,footer{color:var(--dim);font-size:13px;letter-spacing:.06em}.mark{color:var(--brass);margin:0 13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,20vw);align-items:center;gap:3vw}figure{position:relative;aspect-ratio:16/9;width:100%;max-width:calc((100svh - 294px)*16/9);justify-self:center;background:black;overflow:hidden;--split:50%;user-select:none;touch-action:pan-y pinch-zoom}
+figure img,#wipe{display:block;position:absolute;width:100%;height:100%;inset:0;margin:0;pointer-events:none}#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.date{position:absolute;top:16px;left:16px;color:#fff9ea;background:#101f1bcf;padding:5px 12px;border:1px solid #d3dfc02b;border-radius:3px;font-size:13px;letter-spacing:.04em}
+#right{right:16px;left:auto}#edge{position:absolute;top:0;bottom:0;left:var(--split);margin-left:-1px;width:2px;background:#fff8db;box-shadow:0 1px 7px #14211dcc}
+#edge:after{content:'‹  ›';position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:#f7eedb;color:#142b21;box-shadow:0 2px 12px #14211d66;font:700 24px Georgia,serif;white-space:pre}
+#wipe{appearance:none;cursor:ew-resize;opacity:0;pointer-events:auto;touch-action:pan-y pinch-zoom}#wipe::-webkit-slider-thumb{appearance:none;width:1px;height:100%}#wipe::-moz-range-thumb{width:1px;height:100%}figure:focus-within{outline:2px solid var(--brass);outline-offset:4px}#expand{position:absolute;bottom:15px;right:16px;background:#11251ddb;padding:6px 12px;border-radius:3px;font-size:13px}
+.number{gap:10px;color:var(--brass);font-size:12px;letter-spacing:.12em}.number b{font:italic 29px Georgia}.number span{border-left:1px solid var(--edge);padding-left:10px}h2{font:600 clamp(22px,2.1vw,38px)/1.36 SimSun,serif;letter-spacing:.05em;margin:17px 0 15px}p{color:var(--dim);font-size:clamp(14px,1.02vw,18px);line-height:1.91;max-width:29em}
+#actions{margin:26px 0 18px;border:1px solid var(--edge);border-radius:4px;overflow:hidden}#actions button{padding:10px 0;flex:1;font-size:14px;white-space:nowrap}#actions button[aria-pressed=true]{background:#ecd4a6;color:#142a22}nav{gap:9px}nav button{flex:1;border:1px solid var(--edge);border-radius:4px;padding:10px 0;font-size:15px}nav button:hover{border-color:var(--brass)}
+#strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--edge) #122720;margin:21px -3px 0;padding:4px 3px 12px}#strip button{position:relative;flex:0 0 auto;width:clamp(112px,9vw,181px);aspect-ratio:16/9;scroll-snap-align:start;opacity:.66}#strip img{display:block;width:100%;height:100%}#strip b{position:absolute;bottom:0;left:0;font:14px Georgia;background:#0a1c17dc;color:var(--ink);padding:3px 6px}
+#strip [aria-current=true],#strip button:hover{opacity:1}#strip [aria-current=true]{outline:2px solid var(--brass);outline-offset:1px}#strip [aria-current=true] b{color:#10201b;background:var(--brass)}footer{border-top:1px solid var(--edge);margin-top:6px;padding-top:15px;flex-wrap:wrap;gap:6px}
+body.large{overflow:hidden}body.large figure{position:fixed;z-index:4;inset:0;margin:auto;width:min(100vw,177.77svh);height:min(100svh,56.25vw);box-shadow:0 0 0 200vmax #09110f;max-width:none}
+@media(max-aspect-ratio:4/3),(max-width:920px){
+body{padding-inline:17px}header{height:58px;margin-bottom:16px}main{display:block}figure{max-width:none}article{margin-top:15px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px 16px}h2{font-size:23px;margin:0}article p{grid-column:1/-1;max-width:none;line-height:1.7}#actions,nav{margin:3px 0;grid-column:1/-1}#strip{margin-top:15px}.date{top:8px;left:8px;font-size:11px;padding:3px 7px}#right{right:8px}#expand{bottom:8px;right:8px;font-size:12px}
+}
+@media(max-width:615px){header small,.number span{display:none}#edge:after{width:36px;height:36px;font-size:20px}.number{gap:4px}.number b{font-size:23px}h2{font-size:20px}#strip button{width:104px}footer{font-size:12px}}
+@media(max-height:610px) and (orientation:landscape){header,footer{display:none}body{padding-top:14px}main{display:grid;grid-template-columns:1fr minmax(206px,26vw);gap:16px}article{display:block;margin-top:0}figure{max-width:none}h2{font-size:19px;margin:5px 0}.number b{font-size:20px}#actions{margin:10px 0}#actions button,nav button{padding:6px 0;font-size:13px}article p{font-size:13px;line-height:1.55}#strip{margin-top:10px}}
+/* An archival contact sheet keeps the 1080 by 807 composition intact. */
+body.print figure{aspect-ratio:1080/807;max-width:calc((100svh - 294px)*1080/807)}
+body.print.large figure{width:min(100vw,133.829svh);height:min(100svh,74.7223vw);max-width:none}
+body.print #strip button{width:clamp(92px,8vw,127px);aspect-ratio:1080/807}
+body.print #strip{justify-content:center}
+body.print.snow figure{aspect-ratio:1080/796;max-width:calc((100svh - 294px)*1080/796)}
+body.print.snow.large figure{width:min(100vw,135.6784svh);height:min(100svh,73.7037vw);max-width:none}
+body.print #strip img{object-fit:cover}
+@media(max-width:520px){body.print #strip{justify-content:safe center}body.print #strip button{width:20vw}}
+@media(max-height:610px),(max-width:980px){body.print.snow figure{max-width:none}}
+@media(max-aspect-ratio:4/3),(max-width:920px),(max-height:610px){body.print figure{max-width:none}}
+@media(max-width:340px){body.print #strip button{width:19vw}}
+</style>
+</head>
+<body class="{{format}}">
+<header><h1>酉阳老城<span class="mark">/</span>{{region}}</h1><small>{{kind}}</small></header>
+<main>
+  <figure id="frame">
+    <img id="now" alt="{{right}}"><img id="old" alt="{{left}}">
+    <span class="date" id="left">{{left}}</span><span class="date" id="right">{{right}}</span>
+    <div id="edge"></div><input id="wipe" type="range" min="0" max="100" value="50" aria-label="画面中{{before}}的占比">
+    <button type="button" id="expand">放大画面</button>
+  </figure>
+  <article id="notes">
+    <div class="number"><b id="num">01</b> / {{count}} <span>机位</span></div>
+    <h2 id="title" aria-live="polite"></h2><p id="caption"></p>
+    <div id="actions"><button data-p="100">{{before}}</button><button data-p="50">滑动对照</button><button data-p="0">{{after}}</button></div>
+    <nav><button id="prev">←　上一处</button><button id="next">下一处　→</button></nav>
+  </article>
+</main>
+<div id="strip" role="group" aria-label="选择机位"></div>
+<footer><span>{{footer}}</span><span>拖动分界线　·　左右键换景　·　Esc 收起</span></footer>
+<script>
+const frames=/*FRAMES*/;
+const el=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let index=0;
+const buttons=frames.map((item,i)=>{
+  const btn=document.createElement('button'),thumb=new Image(),label=document.createElement('b');
+  btn.title=btn.ariaLabel=pad(i+1)+' '+item.name;thumb.src=item.thumb;thumb.alt='';label.textContent=item.id||pad(i+1);
+  btn.append(thumb,label);btn.onclick=()=>show(i);el('strip').append(btn);return btn;
+});
+function split(n){
+  el('wipe').value=n;
+  el('frame').style.setProperty('--split',n+'%');
+  el('left').hidden=n<30;el('right').hidden=n>70;el('edge').hidden=n===0||n===100;
+  for(const b of el('actions').children)b.setAttribute('aria-pressed',String(n===+b.dataset.p||(b.dataset.p==='50'&&n>0&&n<100)));
+}
+function show(i){
+  index=(i+frames.length)%frames.length;
+  const item=frames[index];
+  if(document.body.classList.contains('print')){
+    document.body.classList.toggle('snow',!!item.season);
+    const [left,right]=item.season?['绿叶','雪后']:['1983','今日'];
+    el('left').textContent=el('old').alt=left+'　推演';
+    el('right').textContent=el('now').alt=right+'　推演';
+    el('actions').firstElementChild.textContent=left;
+    el('actions').lastElementChild.textContent=right;
+    el('wipe').setAttribute('aria-label','画面中'+left+'的占比');
+  }
+  el('num').textContent=pad(index+1);el('title').textContent=item.name;el('caption').textContent=item.caption;
+  if(item.id)document.querySelector('.number span').textContent=item.id;
+  el('old').src=item.old;el('now').src=item.now;
+  buttons.forEach((b,n)=>b.setAttribute('aria-current',String(index===n)));
+  const strip=el('strip'),b=buttons[index];
+  strip.scrollLeft=b.offsetLeft-strip.offsetLeft+(b.clientWidth-strip.clientWidth)/2;
+}
+function zoom(on){
+  document.body.classList.toggle('large',on);
+  el('expand').textContent=on?'收起画面':'放大画面';
+  for(const id of ['strip','notes'])el(id).inert=on;
+}
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('expand').onclick=()=>zoom(!document.body.classList.contains('large'));
+el('wipe').oninput=e=>split(+e.target.value);
+for(const b of el('actions').children)b.onclick=()=>split(+b.dataset.p);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')zoom(false);
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target===el('wipe'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}
+});
+split(50);show(Math.max(0,Math.min(frames.length-1,parseInt(location.hash.slice(1),10)-1||0)));
+</script>
+</body>
+</html>

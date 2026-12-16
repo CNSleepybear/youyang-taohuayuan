@@ -52,7 +52,7 @@ export function boulder(b,rng,p,rad,n=8,m=5,col=[1,1,1],flat=.64){
 
 export function buildCave(yard,displacement) {
   heights=displacement;
-  const rand=rng(4041);
+  const rand=rng(4041),grove=rng(21899),ledges=[];
   for(let start=0;start<180;start+=15) {
     const b=yard.get('cliff',start),r=yard.get('cliff',start+.1);
     const steps=90,profiles=Array.from({length:steps+1},(_,j)=>section(start+j*15/steps));
@@ -84,12 +84,33 @@ export function buildCave(yard,displacement) {
     const s=front?0:180,d=front?-1:1;
     const b=yard.get('cliff',s);
     const edge=Array.from({length:345},(_,i)=>vault(i/344,s)[0]);
-    b.grid(344,145,(u,v,i)=>{
+    b.grid(344,145,(u,v,i,j)=>{
       const origin=edge[i],a=u*PI,f=v*v*62+v*12;
-      const x=origin[0]-cos(a)*f,y=origin[1]+sin(a)*f*.83;
+      // Retain the sheer rock around the lip and the inscription. Above it
+      // limestone shelves step back, with a longer spur along the west bank.
+      const rise=max(0,f-16),hill=rise*smooth(0,14,rise);
+      const x=origin[0]-cos(a)*(f+hill*.47);
+      const fold=noise(x*.037,s*.073+f*.023);
+      const crest=-.418+.256*cos(a)+.154*fold+.088*noise(x*.089,f*.032);
+      const y=origin[1]+sin(a)*(f*.83+crest*hill);
       const n=noise(x*.085,y*.14)+.36*noise(x*.41,y*.55)+.12*noise(x*1.47,y*1.5);
-      const z=origin[2]+d*(Math.sqrt(f)*1.42+(n*2.8+height(x/10,y/9)*1.1)*smooth(0,3,f)-.001*f*f);
-      b.v([x,y,z],x/9,y/9,tone(.74+.21*n));
+      const retreat=hill*(1.16+.31*fold+.24*sin(a*4.6))*smooth(4,33,y);
+      const z=origin[2]+d*(Math.sqrt(f)*1.42+(n*2.8+height(x/10,y/9)*1.1)*smooth(0,3,f)-.001*f*f-retreat);
+      const trees=smooth(14,37,f+8*fold+8*n);
+      b.v([x,y,z],x/9,y/9,tone(.74+.21*n,[1-.69*trees,1-.23*trees,1-.72*trees]));
+      // Use actual vertices for planting, including along the crest. The
+      // front and rear groves have their own seed independent of the pond.
+      if(y>12 && f>16 && (j===145||grove()<.016+.068*trees+.128*smooth(21,13,f))){
+        ledges.push({x,y,s:z,trees,crest:j===145});
+      }
+      // Patchy trailing vegetation on exposed seams. Leave a bare band
+      // around the carved characters using their projection in lighting.js.
+      if(f>2 && f<24 && y>9 && grove()<.118){
+        const k=38/(41.2+z);
+        if(front && abs((x+2.76)*k-18.51)<7 && abs((y-2.55)*k-20.2)<5)return;
+        const crack=noise(.178*x+.036*y,.32*y+.18*n);
+        if(crack+.34*n+.043*(f-15)>.22)ledges.push({x,y,s:z,vine:d});
+      }
     });
     for(const side of [-1,1]) {
       for(let i=0;i<120;i++){
@@ -107,6 +128,7 @@ export function buildCave(yard,displacement) {
     }
   }
   yard.flush();
+  return ledges;
 }
 
 export function banks(yard) {
@@ -125,7 +147,7 @@ export function banks(yard) {
       });
       for(let j=0;j<60;j++){
         const s=start+j*.25,x=bank(s,side),wood=bridge(s+.125,side),h=floor(s);
-        if (j%2===0&&!wood && s>=-55&&s<271) {
+        if (j%2===0&&!wood && (s< -45.5||s>=-39)&&s<271) {
           const to=s+.5,x2=bank(to,side),y2=floor(to);
           const far=side*(side===-1?4.54:4.16),edge=.11*side;
           const pad=s>=120&&s<128&&side===-1;

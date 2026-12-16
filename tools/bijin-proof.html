@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>碧津桥畔与古城南门 · 实景对位手册</title>
+<style>
+:root{color-scheme:light;--ink:#1c3531;--jade:#1f544c;--faint:#596c63;--paper:#f7f5ed;--rule:#cbcfc3;--rust:#954523;--deep:#102d2a;--photo:#ffb641;--model:#48ede2;--serif:"Songti SC",STSong,SimSun,serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main,header{width:min(1490px,93.6%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding:23px 0 19px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);font-weight:600}
+h1{font-size:clamp(25px,2.2vw,39px);line-height:1.35;letter-spacing:.065em}
+h1 small{display:block;font:600 11px/1.6 system-ui;letter-spacing:.29em;color:var(--rust);margin-bottom:5px}
+h2{font-size:23px;letter-spacing:.04em}a{color:var(--jade);text-underline-offset:.3em}
+button,input,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:0;touch-action:manipulation}
+button:hover{color:var(--rust)}:focus-visible{outline:3px solid #b66d26;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+#download{padding:10px 19px;border:1px solid #97ada2;border-radius:32px;font-size:14px;color:var(--jade);white-space:nowrap}
+#download:hover{background:var(--jade);color:white}
+#tabs{display:flex;gap:clamp(18px,3.4vw,60px);overflow:auto;scrollbar-width:thin;white-space:nowrap;margin-bottom:16px}
+#tabs button{font-size:15px;padding:15px 0 12px;display:flex;align-items:baseline;gap:9px;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]{border-color:var(--jade);font-weight:bold}
+#tabs i,.num{font:13px var(--mono);color:var(--rust)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(318px,26%);gap:clamp(20px,2.2vw,40px);align-items:start}
+.left,.right{min-width:0}.left{background:var(--deep);color:#f8f7eb;border-radius:7px;overflow:hidden}
+.top,.bar,.modes,.key,.info,.toolbar,.readout,footer{display:flex;align-items:center;gap:15px}
+.top,.info,footer,.toolbar,.readout{justify-content:space-between}
+.top{padding:14px 18px 13px;flex-wrap:wrap}.modes{gap:3px}
+.modes button,#marks{border-radius:4px;padding:6px 13px;white-space:nowrap;color:#d5e6dc;font-size:14px}
+.modes button:hover,#marks:hover{color:white;background:#fff1}
+.modes button[aria-pressed=true]{background:#eee5ca;color:#172f2a}
+#marks{border:1px solid #ffffff5e;font-size:13px}
+#marks[aria-pressed=false]{color:#d0ccc3;border-style:dashed}
+.key{gap:13px;font-size:13px}
+.key span{display:flex;gap:6px;align-items:center}
+.dot:before,.box:before{content:"";width:9px;height:9px;display:inline-block;border:2px solid var(--photo);border-radius:50%}
+.box:before{border-radius:1px;border-color:var(--model)}
+#stage{position:relative;isolation:isolate;overflow:hidden;cursor:ew-resize;background:#0d1c1a;touch-action:pan-y;user-select:none}
+#stage img,#plot{display:block;position:absolute;width:100%;height:100%;inset:0;pointer-events:none;user-select:none}
+#photo{will-change:clip-path}#plot{overflow:hidden;z-index:4}
+#plot .hot{pointer-events:all;cursor:pointer;fill:transparent}
+#plot .curve{fill:none;stroke:var(--model);stroke-width:1.7;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.3px black)}
+#plot .picks{stroke:var(--photo);stroke-dasharray:4 5}
+#lines{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 0}
+#lines button{font-size:13px;background:#e5e7dc;border-radius:3px;color:#42564b;padding:7px 11px}
+#lines button:hover{background:#d6ded0}
+#lines button[aria-pressed=true]{background:var(--jade);color:white}
+#plot g:not(.on){opacity:.79}#plot .on{opacity:1}
+#plot .join{stroke:#152c2a;stroke-width:2.8;paint-order:stroke}#plot .lead{stroke:white;stroke-width:1.25}
+#plot .p{fill:var(--photo);stroke:#30230f;stroke-width:1.45}#plot .m{fill:var(--model);stroke:#0e3638;stroke-width:1.45}
+#plot .on .p,#plot .on .m{filter:drop-shadow(0px 0px 1px white)}
+#plot .ring{fill:none;stroke:white;stroke-width:1.4;filter:drop-shadow(0 0 1px #000)}
+#divider{position:absolute;z-index:3;top:0;bottom:0;width:2px;background:#fff9e8;box-shadow:0 0 4px #1d2725;pointer-events:none}
+#divider:after{content:"‹  ›";position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);border-radius:30px;width:38px;height:38px;text-align:center;white-space:pre;font:23px/36px Georgia;box-shadow:0 2px 7px #0005}
+#stage figcaption{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;z-index:5}
+#stage figcaption b{background:#122724dd;color:white;padding:3px 10px;border-radius:3px;font-size:12px;letter-spacing:.12em;font-weight:400}
+#missing{padding:8% 6%;position:absolute;inset:0;background:var(--deep);z-index:8}
+.bar{padding:13px 18px;font-size:13px;color:#d4ded8;white-space:nowrap}
+.bar input{flex:1;min-width:0;margin:0;accent-color:#efcd91;height:28px;cursor:pointer}
+.bar output{font:13px var(--mono);min-width:4ch;text-align:center}
+.paper{padding:19px 0 10px;font-size:14px;color:var(--faint)}
+.paper a{margin-right:12px}.paper p{margin-top:7px}
+.toolbar{margin-bottom:5px}.toolbar div{display:flex;gap:7px}
+.toolbar button{border:1px solid #a9baae;border-radius:50%;width:34px;height:34px;font:22px Georgia}
+.info{border-bottom:1px solid var(--rule);padding:7px 0 12px;color:var(--faint);font-size:13px;gap:8px}
+.info strong{font:600 16px var(--mono);color:var(--jade)}#focus{padding:14px 0 9px;font-weight:bold}
+#focus span{margin-right:9px}.insets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inset{background-color:#d1dacd;background-repeat:no-repeat;aspect-ratio:1.56;position:relative;border-radius:4px;box-shadow:inset 0 0 1px #172b28}
+.inset:after{content:"";position:absolute;top:50%;left:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid var(--photo);border-radius:50%;box-shadow:0 0 1px 1px #171f1f,inset 0 0 1px 1px #171f1f}
+.inset:last-child:after{border-color:var(--model);border-radius:0}
+.inset figcaption{border-radius:2px;background:#122724d9;color:white;position:absolute;bottom:4px;left:4px;font-size:11px;padding:1px 6px}
+.readout{padding:7px 0 14px;color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
+#anchors{max-height:clamp(190px,29vh,430px);scrollbar-color:#acb9ae transparent;scrollbar-width:thin;overflow:auto;border-block:1px solid var(--rule);overscroll-behavior:contain}
+#anchors button,.listHead{width:100%;text-align:left;display:grid;gap:4px;align-items:center;grid-template-columns:2em 1fr 4.1em;white-space:nowrap;padding:9px 10px;font-size:14px}
+#anchors button+button{border-top:1px solid #d8dbd0}
+#anchors button[aria-pressed=true]{background:var(--jade);color:white}
+#anchors button[aria-pressed=true] .num{color:#ffdb95}
+#anchors button:focus-visible{outline-offset:-3px}
+#anchors i{font:14px var(--mono);text-align:right}
+.listHead{font-size:12px;padding-block:5px;color:var(--faint)}.listHead span:last-child{text-align:right}
+.note{display:block;margin-top:13px;font-size:13px;font-weight:600}
+textarea{width:100%;resize:vertical;padding:10px 12px;border:1px solid var(--rule);background:#fdfcf8;line-height:1.55;border-radius:4px;margin-top:6px;font-size:14px}
+footer{border-top:1px solid var(--rule);padding:15px 0 26px;margin-top:26px;font-size:13px;color:var(--faint);flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:960px){.layout{display:block}.right{margin-top:8px}.insets{max-width:550px}.toolbar{margin-top:18px}#anchors{max-height:260px}#tabs{gap:27px}}
+@media(max-width:600px){
+main,header{width:94%}header{gap:3px;padding:17px 0 12px}h1{font-size:21px}h1 small{font-size:10px;letter-spacing:.14em}#download{padding:7px 11px;font-size:12px}
+#tabs{gap:23px;margin-bottom:10px}#tabs button{font-size:14px;padding:12px 0 8px;gap:5px}
+.top{padding:8px;gap:6px}.modes button{padding:6px 9px;font-size:13px}.key{order:3;width:100%;padding:3px 6px;font-size:12px}#marks{padding:5px 9px;font-size:12px}
+.bar{padding:8px 11px;gap:10px;font-size:12px}#divider:after{width:26px;height:26px;font-size:18px;line-height:24px}
+.paper{font-size:13px;padding:12px 1px 0}.paper a{display:inline-block}
+#stage figcaption{bottom:6px;left:6px;right:6px}#stage figcaption b{padding:1px 5px;font-size:11px}textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1><small>酉阳老城　·　本机研究手册</small>桥畔与南门实景对位</h1>
+<button id="download">导出记录 ↓</button>
+</header>
+<main>
+<nav id="tabs" aria-label="切换取景角度"></nav>
+<div class="layout">
+<section>
+<div class="left">
+<div class="top">
+<div class="modes" role="group" aria-label="切换比较方式">
+<button data-mode="split" aria-pressed="true">左右看</button><button data-mode="mix">叠影</button><button data-mode="ref">实拍</button><button data-mode="draw">实机</button>
+</div>
+<div class="key"><span class="dot">实拍手选点</span><span class="box">模型投影点</span></div>
+<button id="marks" aria-pressed="true">隐藏标记</button>
+</div>
+<figure id="stage">
+<img id="model" alt="同一画幅的 WebGL 复原画面" draggable="false">
+<img id="photo" alt="本机研究目录中的参考照片" draggable="false">
+<div id="divider"></div><svg id="plot" aria-hidden="true"></svg>
+<figcaption><b id="tagA">实拍</b><b id="tagB">实机</b></figcaption>
+<p id="missing" hidden>当前参考照片或渲染帧缺失。请在原研究目录中打开，并保留 refs 和 inspect 子目录。</p>
+</figure>
+<label class="bar"><span id="rangeTitle">实拍宽度</span><input type="range" id="ratio" aria-label="实拍占比" min="0" max="100" step="1" value="50"><output id="percent" for="ratio">50%</output></label>
+</div>
+<div id="lines" role="group" aria-label="桥楼与两岸取样" hidden></div>
+<div class="paper"><a id="source" target="_blank" rel="noreferrer"></a><span id="period"></span><p id="detail"></p><p>误差按参考图的原始像素计算。各点参与过取景调整，不能换算成实地精度。点选标记或列表，可检查同一片区域。</p></div>
+</section>
+<aside class="right">
+<div class="toolbar"><h2 id="title"></h2><div><button id="prev" aria-label="上一个参照点">‹</button><button id="next" aria-label="下一个参照点">›</button></div></div>
+<div class="info"><span id="measure"></span><span>均方根误差　<strong id="rms"></strong> px</span></div>
+<div id="focus" aria-live="polite"></div>
+<div class="insets"><figure class="inset" id="a"><figcaption>实拍</figcaption></figure><figure class="inset" id="b"><figcaption>实机</figcaption></figure></div>
+<div class="readout"><span id="horizontal"></span><span id="vertical"></span></div>
+<div class="listHead"><span>序</span><span>参照部位</span><span>偏差 / px</span></div>
+<div id="anchors"></div>
+<label class="note">这一点还需核对什么<textarea id="memo" rows="2" maxlength="1200" placeholder="例如，北门右侧台阶在照片里更靠左。"></textarea></label>
+</aside>
+</div>
+<footer><span>← → 换点　·　数字 1 至 6 换机位　·　M 显隐标记</span><span id="status" role="status">只在本机查看。刷新前请导出笔记与坐标。</span></footer>
+</main>
+<script>
+'use strict';
+const rows=@@PHOTOS@@;
+const $=id=>document.getElementById(id),pad=i=>String(i+1).padStart(2,'0');
+let seq=0,current=0,mode='split',marked=true,drag=null,dirty=false;
+let trace=null;
+const row=()=>trace?{...rows[seq],points:trace.points,rms:trace.rms}:rows[seq];
+const active=()=>row().points[current];
+let selected=[];
+const set=(id,v)=>$(id).textContent=v;
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+const wrap=(i,n)=>(i%n+n)%n;
+function update(){
+  const value=+$('ratio').value;
+  $('photo').style.clipPath=mode==='split'?'inset(0 '+(100-value)+'% 0 0)':'';
+  $('photo').style.opacity=mode==='mix'?value/100:mode==='draw'?0:1;
+  $('divider').style.left=value+'%';
+  $('divider').hidden=mode!=='split'||value===0||value===100;
+  $('tagA').hidden=!(mode==='ref'||mode==='split'&&value>=10);
+  $('tagB').hidden=!(mode==='draw'||mode==='split'&&value<=90);
+  $('tagB').style.marginLeft='auto';
+  set('rangeTitle',mode==='mix'?'实拍浓度':'实拍宽度');
+  $('ratio').parentElement.hidden=!['split','mix'].includes(mode);
+  set('percent',value+'%');
+  $('stage').style.cursor=$('ratio').parentElement.hidden?'default':'ew-resize';
+}
+function scatter(){
+  const svg=$('plot'),{width,height,points}=row();
+  svg.style.display=marked?'block':'none';
+  press($('marks'),marked);
+  set('marks',marked?'隐藏标记':'显示标记');
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  const s=Math.max(1,width/Math.max($('stage').clientWidth,270)*.81);
+  const point=(p,i)=>{
+    const r=s*(i===current?4.85:3.56);
+    const center=[(p.x+p.u)/2,(p.y+p.v)/2];
+    const link=' x1="'+p.x+'" x2="'+p.u+'" y1="'+p.y+'" y2="'+p.v+'"';
+    const c='<circle class="p" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'"/>';
+    const b='<rect class="m" x="'+(p.u-r)+'" y="'+(p.v-r)+'" width="'+r*2+'" height="'+r*2+'"/>';
+    const only=mode==='ref'||mode==='draw';
+    const ring=(x,y)=>'<circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(r+3*s)+'"/>';
+    return '<g data-n="'+i+'" class="'+(i===current?'on':'')+'">'+
+      (only?'':'<line class="join"'+link+'/><line class="lead"'+link+'/>')+
+      (mode==='draw'?'':(i===current?ring(p.x,p.y):'')+c)+
+      (mode==='ref'?'':(i===current?ring(p.u,p.v):'')+b)+
+      '<circle class="hot" cx="'+center[0]+'" cy="'+center[1]+'" r="'+Math.max(9*s,p.d/2+5*s)+'"/></g>';
+  };
+  const line=(pairs,type)=>'<polyline class="curve '+type+'" points="'+pairs.map(a=>a.join(',')).join(' ')+'"/>';
+  let paths='';
+  if(trace&&mode!=='draw')paths+=line(points.map(p=>[p.x,p.y]),'picks');
+  if(trace&&mode!=='ref')paths+=line(trace.line,'model');
+  svg.innerHTML=paths+points.map((p,i)=>i===current?'':point(p,i)).join('')+point(active(),current);
+}
+function detail(){
+  const {width,height,ref,frame}=row(),p=active();
+  const zoom=Math.max(1.3,$('a').clientWidth/Math.max(86,p.d*3.5));
+  for(const [el,src,x,y] of [[$('a'),ref,p.x,p.y],[$('b'),frame,p.u,p.v]]){
+    el.style.backgroundImage='url("'+src+'")';
+    el.style.backgroundSize=width*zoom+'px '+height*zoom+'px';
+    el.style.backgroundPosition=(el.clientWidth/2-zoom*x)+'px '+(el.clientHeight/2-zoom*y)+'px';
+  }
+  const report=(d,a,b)=>'模型'+(Math.abs(d)<.05?'基本重合':(d>0?a:b)+Math.abs(d).toFixed(1)+' px');
+  set('horizontal',report(p.u-p.x,'偏右 ','偏左 '));set('vertical',report(p.v-p.y,'偏下 ','偏上 '));
+}
+function focusPoint(i){
+  current=wrap(i,row().points.length);
+  const p=active(),scroller=$('anchors');
+  $('focus').innerHTML='<span class="num">'+pad(current)+'</span>'+p.name;
+  selected.forEach((btn,j)=>press(btn,j===current));
+  const a=selected[current].getBoundingClientRect(),b=scroller.getBoundingClientRect();
+  if(a.top<b.top||a.bottom>b.bottom)scroller.scrollTop+=a.top-b.top-b.height*.36;
+  $('memo').value=p.note||'';
+  scatter();detail();
+}
+function open(i){
+  seq=wrap(i,rows.length);
+  trace=null;
+  const r=row();
+  $('lines').hidden=!r.traces;
+  $('lines').replaceChildren();
+  if(r.traces)for(const line of [null,...r.traces]){
+    const b=document.createElement('button');
+    b.textContent=line?.name||'桥楼九点';
+    b.onclick=()=>{trace=line;showPoints()};
+    $('lines').appendChild(b);
+  }
+  set('period',r.width+' × '+r.height+' 像素');
+  $('source').href=r.source;set('source',r.period+' ↗');
+  $('missing').hidden=true;
+  $('stage').style.aspectRatio=r.width+' / '+r.height;
+  $('model').src=r.frame;$('photo').src=r.ref;
+  [...$('tabs').children].forEach((el,n)=>press(el,n===seq));
+  const nav=$('tabs'),tab=nav.children[seq];
+  nav.scrollLeft+=tab.getBoundingClientRect().left-nav.getBoundingClientRect().left+(tab.clientWidth-nav.clientWidth)*.5;
+  showPoints();
+}
+function showPoints(){
+  const r=row();
+  set('title',trace?trace.name:r.name);
+  const wet=trace?.kind==='wet'?'水面与倒影的边界较模糊，读数有不确定性。':'';
+  set('detail',trace?'虚线连接照片手选点，实线沿模型投影。每个点取到实线的最短距离，与桥楼九点分开统计。'+wet:r.detail);
+  [...$('lines').children].forEach((b,j)=>press(b,j===(trace?r.traces.indexOf(trace)+1:0)));
+  set('measure',r.points.length+(trace?' 处轮廓取样':' 个参照点'));
+  set('rms',r.rms.toFixed(2));
+  $('anchors').replaceChildren();
+  selected=r.points.map((p,j)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span class="num">'+pad(j)+'</span><span>'+p.name+'</span><i>'+p.d.toFixed(2)+'</i>';
+    b.onclick=()=>focusPoint(j);
+    $('anchors').appendChild(b);return b;
+  });
+  $('anchors').scrollTop=0;update();focusPoint(0);
+}
+function sweep(e){
+  const bounds=$('stage').getBoundingClientRect();
+  $('ratio').value=Math.min(100,Math.max(0,100*(e.clientX-bounds.left)/bounds.width));update();
+}
+$('stage').onpointerdown=e=>{
+  if(e.button||!e.isPrimary)return;
+  const pin=e.target.closest('[data-n]');
+  if(pin){focusPoint(+pin.dataset.n);return}
+  if($('ratio').parentElement.hidden)return;
+  drag=e.pointerId;$('stage').setPointerCapture(drag);sweep(e);
+};
+$('stage').onpointermove=e=>{if(drag===e.pointerId)sweep(e)};
+$('stage').onpointercancel=$('stage').onpointerup=$('stage').onlostpointercapture=()=>{drag=null};
+$('model').onerror=$('photo').onerror=()=>{$('missing').hidden=false};
+rows.forEach(({name},i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='<i>'+pad(i)+'</i>'+name;button.onclick=()=>open(i);
+  $('tabs').appendChild(button);
+});
+const modes=[...document.querySelectorAll('[data-mode]')];
+for(const el of modes)el.onclick=()=>{
+  mode=el.dataset.mode;modes.forEach(item=>press(item,item===el));update();scatter();
+};
+$('ratio').oninput=update;
+$('marks').onclick=()=>{marked=!marked;scatter()};
+$('prev').onclick=()=>focusPoint(current-1);$('next').onclick=()=>focusPoint(current+1);
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();focusPoint(current+(e.key==='ArrowLeft'?-1:1))}
+  if(e.code==='KeyM')$('marks').click();
+  if(/^[1-9]$/.test(e.key)&&+e.key<=rows.length)open(+e.key-1);
+});
+$('memo').oninput=()=>{
+  active().note=$('memo').value;
+  dirty=true;set('status','有新笔记，离开前请重新导出。');
+};
+$('download').onclick=()=>{
+  const data={version:2,unit:'原始画幅像素，左上角为原点。x、y 为照片手选坐标，u、v 为模型投影，d 为两点距离。traces 单列轮廓取样，u、v 取投影线上最近的位置。',
+    frames:rows.map(({key,name,period,width,height,rms,points,source,camera,traces})=>({key,name,period,width,height,rms,points,source,camera,traces}))};
+  const a=document.createElement('a');a.download='酉阳老城-机位校对-'+new Date().toISOString().slice(0,10)+'.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2400);
+  dirty=false;set('status','已请求下载 '+rows.length+' 个机位的坐标和笔记，不含原图。');
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+window.addEventListener('resize',()=>{scatter();detail()});
+open(0);
+</script>
+</body>
+</html>

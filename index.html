@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#0b1417">
-  <meta name="description" content="沿桃花溪，走进重庆酉阳桃花源的大酉洞。在浏览器里听溪水、看洞口天光，亲自走完约 180 米的洞中路。">
+  <meta name="description" content="从城南汽车站出发，沿酉阳老城的街巷和河岸走到城北，再从桃花源广场循溪入大酉洞。可自由行走、听街声，在碧津桥回望 1983 年。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="重庆酉阳桃花源 · 走进大酉洞">
-  <meta property="og:description" content="一段可以自己走的回乡路。沿桃花溪入洞，穿过木廊，在美池边看山。">
+  <meta property="og:title" content="酉阳老城 · 从城南走到桃花源">
+  <meta property="og:description" content="从城南出发，在河街听雨后的人声，过碧津桥，沿着桃花溪入洞看山。">
   <meta property="og:url" content="https://cnsleepybear.github.io/youyang-taohuayuan/">
-  <meta property="og:image" content="https://cnsleepybear.github.io/youyang-taohuayuan/dayou-poster.jpg">
-  <meta property="og:image:alt" content="酉阳桃花源 · 大酉洞内的栈道暖灯、蓝色溪雾与洞口天光，WebGL 画面">
+  <meta property="og:image" content="https://cnsleepybear.github.io/youyang-taohuayuan/docs/youyang.jpg">
+  <meta property="og:image:alt" content="酉阳老城 · 夜色里的碧津桥与酉城河，WebGL 实机画面">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cnsleepybear.github.io/youyang-taohuayuan/">
-  <title>桃花源 · 重庆酉阳大酉洞</title>
+  <title>酉阳老城 · 从城南走到桃花源</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='5' width='32' height='32' fill='%23b9462c'/%3E%3Ctext x='4' y='24' font-size='24' fill='white'%3E桃%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="./dayou/title.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./town/town.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./dayou/view.css">
+  <link rel="stylesheet" href="./town/guide.css">
 </head>
 <body data-mode="cover">
   <svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -39,30 +41,40 @@
     <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></symbol>
     <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></symbol>
     <symbol id="torch" viewBox="0 0 24 24"><path d="m4 20 2 1 8-8h3l4-4-6-6-4 4v3zM11 7l6 6M18 2l4 4"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 .7 6M12 7v5l3.4 2.3"/></symbol>
   </svg>
   <main>
-    <canvas id="world" aria-label="沿桃花溪走过酉阳大酉洞" tabindex="0"></canvas>
+    <canvas id="world" aria-label="酉阳老城与桃花源三维漫游，WASD 行走，拖动视角，G 打开路线图" tabindex="0"></canvas>
     <div id="shade"></div>
     <div id="hud" hidden>
       <header>
-        <div class="place"><svg><use href="#mount"/></svg>重庆 · 酉阳<i></i><span>大酉洞</span></div>
+        <div class="place"><svg><use href="#mount"/></svg>重庆 · 酉阳<i></i><span id="placeName">桃花源广场</span></div>
         <button id="home" class="with-icon" title="返回首页 (Esc)"><svg><use href="#back"/></svg>返回</button>
         <div class="tools">
           <button id="flash" title="手电筒 (F)" aria-label="手电筒" aria-pressed="false"><svg><use href="#torch"/></svg></button>
           <button id="photo" title="保存无界面照片 (P)" aria-label="保存照片"><svg><use href="#camera"/></svg></button>
           <button id="sound" title="开启环境声 (M)" aria-label="环境声" aria-pressed="false"><svg><use href="#soundOff"/></svg></button>
-          <button id="settings" title="画面设置" aria-label="画面设置"><svg><use href="#tune"/></svg></button>
+          <button id="settings" title="漫游设置" aria-label="漫游设置"><svg><use href="#tune"/></svg></button>
           <button id="full" title="切换全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
         </div>
       </header>
       <section id="heading">
-        <h1>桃花源<span aria-hidden="true">酉陽</span></h1>
-        <p>缘溪行，忘路之远近。</p>
+        <h1>酉阳老城<span aria-hidden="true">桃源</span></h1>
+        <p>从城南走到桃花源</p>
         <div class="actions">
-          <button id="start" class="primary">循溪入洞<svg><use href="#arrow"/></svg></button>
+          <button id="start" class="primary">城南出发<svg><use href="#arrow"/></svg></button>
           <button id="explore" class="with-icon"><svg><use href="#compass"/></svg>自由漫游</button>
         </div>
+        <div class="nearby"><button id="bijinStart" title="从碧津广场内街走到河街，约 2 分半">碧津漫步</button><i></i><button id="squareStart">从广场出发</button><i></i><button id="caveStart">直达洞口</button></div>
       </section>
+      <div id="period">
+        <button id="then" hidden aria-pressed="false" title="碧津桥今昔对照 (T)"><svg><use href="#clock"/></svg><span>回到 1983</span></button>
+        <button id="lensChange" hidden title="切换旧影和雪景机位 (V)">沿河雪景</button>
+        <button id="houseSide" hidden title="切换同一段河街的临水面和内街 (V)">看内街</button>
+        <button id="reframe" hidden aria-pressed="false" title="切换旧照机位和步行视角 (B)"><svg><use href="#camera"/></svg><span>旧照机位</span></button>
+      </div>
+      <div id="location" hidden><svg><use href="#compass"/></svg><span></span></div>
       <div id="travel">
         <button id="toggle" class="round"><svg><use href="#pause"/></svg></button>
         <span id="state">自动漫游</span>
@@ -70,36 +82,70 @@
         <button id="speed" title="调整行走速度">1×</button>
       </div>
       <nav aria-label="取景点">
-        <button id="station" aria-expanded="false" title="选择取景点">
-          <span id="spot"></span><b id="current">03</b><i></i><em>08</em>
+        <button id="station" aria-label="路线与地点" aria-controls="stops" aria-expanded="false" title="路线与地点 (G)">
+          <svg><use href="#map"/></svg><span id="spot"></span><b id="current">01</b><i></i><em id="count"></em>
         </button>
         <button id="prev" class="round" aria-label="上一个取景点"><svg><use href="#chev"/></svg></button>
         <button id="next" class="round" aria-label="下一个取景点"><svg><use href="#chev"/></svg></button>
-        <div id="stops" hidden></div>
+        <div id="stops" role="dialog" aria-label="酉阳漫游路线" hidden>
+          <div class="atlasTitle"><span>漫游路线</span>
+            <button id="bijinGuide" class="shortWalk" aria-pressed="false" title="六站短线，从碧津广场内街走到河街">碧津漫步<small>六站</small></button>
+            <button id="nanmenGuide" class="shortWalk" aria-pressed="false" title="七站短线，从邮政桥穿过南门到桃花源广场，约 2 分半">南门漫步<small>七站</small></button>
+            <button id="quayGuide" class="shortWalk" aria-pressed="false" title="五站短线，从碧津广场天桥走到河岸，约 2 分半">天桥望河<small>五站</small></button>
+            <button id="enlargeGuide" aria-label="切换路线图和地名目录" aria-controls="sketch" aria-pressed="false"><svg><use href="#map"/></svg><span id="mapMode">路线图</span></button>
+            <button id="closeGuide" aria-label="关闭路线"><svg><use href="#close"/></svg></button></div>
+          <div id="routes" aria-label="从城南出发的自动路线"></div>
+          <div class="atlasPages">
+            <div id="sketch"></div>
+            <div class="directory">
+              <div class="placeSearch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+                <input id="placeQuery" type="search" placeholder="地名、别称或编号" aria-label="搜索地名、别称或编号" aria-controls="places directPlaces" autocomplete="off" spellcheck="false" enterkeyhint="go">
+                <button id="clearPlace" aria-label="清空搜索" hidden><svg><use href="#close"/></svg></button>
+              </div>
+              <div id="results" role="status"></div>
+              <div id="directPlaces" hidden></div>
+              <div id="places"></div>
+              <p id="emptyPlaces" hidden>没找到这个地点，试试街名或站名。</p>
+            </div>
+          </div>
+          <div class="atlasFoot">
+            <button id="memory" title="1983 年的碧津桥" aria-label="1983 年的碧津桥"><svg><use href="#clock"/></svg>1983<span> 年旧桥</span></button>
+            <button id="winterStart" title="碧津桥沿河远望，切换雪后和绿叶">沿河雪景</button>
+            <button id="houseStart" title="河街 H01 至 H13，可切换临水面与内街">河街逐栋</button>
+            <button id="bazaarStart">小商品街</button>
+            <button id="teaStart"><svg><use href="#compass"/></svg>酉州茶馆</button>
+          </div>
+          <div class="atlasCredit">路线示意　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　地形 USGS</div>
+        </div>
       </nav>
       <div id="joystick" hidden><div></div></div>
     </div>
     <div id="fade"></div>
-    <aside id="panel" aria-label="画面设置" hidden>
-      <div class="panel-title">画面设置<button class="round" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <aside id="panel" aria-label="漫游设置" hidden>
+      <div class="panel-title">漫游设置<button class="round" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+      <label>转向灵敏度<output for="sensitivity"></output><input id="sensitivity" type="range" min=".3" max="2" step=".1"></label>
+      <label>环境音量<output for="volume"></output><input id="volume" type="range" min="0" max="100" step="5"></label>
       <label>画质<select id="quality"><option value="low">流畅</option><option value="high">高清</option><option value="ultra">超清</option></select></label>
+      <label>老城天气<select id="weather"><option value="day">薄云白昼</option><option value="rain">雨暮华灯</option><option value="blue">蓝调入夜</option></select></label>
       <label>曝光<output for="ev"></output><input type="range" id="ev" min="-1.8" max="1.8" step=".1"></label>
-      <label>溪面雾气<output for="mist"></output><input type="range" id="mist" min="0" max="2" step=".05"></label>
+      <label>山城与溪面雾气<output for="mist"></output><input type="range" id="mist" min="0" max="2" step=".05"></label>
       <label>视角调整<output for="fov"></output><input type="range" id="fov" min="-14" max="22" step="1"></label>
       <label>间接光照<input id="gi" type="checkbox"></label>
       <label>体积光<input id="air" type="checkbox"></label>
-      <label>步行动作<input id="motion" type="checkbox"></label>
+      <label>步行晃动<input id="motion" type="checkbox"></label>
       <button id="snap" class="primary"><svg><use href="#camera"/></svg>保存画面</button>
-      <div class="guide">W A S D 行走　拖动环顾　Shift 加速<br>空格 自动行走 / 暂停　F 手电筒<br>P 保存画面　H 隐藏界面　Esc 返回</div>
+      <div class="guide">W A S D 行走　Shift 加速　R 回正<br>拖动环顾或点击锁定鼠标　Esc 释放<br>空格 导览 / 暂停　F 手电筒　M 声音<br>G 路线图　T 碧津桥今昔　B 旧照机位<br>P 保存画面　H 隐藏界面　Esc 返回</div>
       <button id="reset">恢复默认设置</button>
     </aside>
     <div id="notice" role="status"></div>
     <div id="loader" role="status">
       <svg><use href="#mount"/></svg>
-      <div class="title">桃花源</div>
+      <div class="title">酉阳老城</div>
       <div id="line"><i></i></div><small id="message">初入酉阳</small>
       <button id="retry" class="primary" hidden>重新载入</button>
-      <a href="film.mp4" class="watch">观看 32 秒短片 <span aria-hidden="true">▷</span></a>
+      <button id="returnTown" hidden>返回老城</button>
+      <a href="youyang-1216.mp4" class="watch">观看酉阳 64 秒短片 <span aria-hidden="true">▷</span></a>
       <noscript>互动漫游需要开启 JavaScript</noscript>
     </div>
   </main>

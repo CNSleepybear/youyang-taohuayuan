@@ -1,0 +1,2084 @@
+{
+  "format": 1,
+  "zones": {
+    "plaza": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "9605aac1cf76f15c7d65c004816485cba1fd59fae86d23a73cf0312609a4dccc",
+      "emitters": "aebde4f861a2255f2074821064b197917e7d4392d29f3f4d9c4a732a765aaaf5",
+      "files": {
+        "plaza.bin.gz": {
+          "bytes": 511823,
+          "sha256": "59f558bc39193584a3107536dc3369d074aad71a6b14ebdf31d39e0fd5b482b6"
+        },
+        "plaza.lamps.gz": {
+          "bytes": 192078,
+          "sha256": "2ccd9a5e36456976ee335a8daa6d58f204cfe6427576c2d03e51f402ed62a0dd"
+        }
+      },
+      "seconds": 32.74,
+      "finished_utc": "2026-12-15T11:45:44+00:00"
+    },
+    "bridge": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a5299d0ad10c166b02a4301d7d15366dd56d8571daa4ee3f59b44fedc5b3aa49",
+      "emitters": "e30786a35ea9b39860f6439bbe641b5ff6d263645419a1d4916c095eee176bc2",
+      "files": {
+        "bridge.bin.gz": {
+          "bytes": 649642,
+          "sha256": "dd4fe865320a629b1b315e9eaa2a2325864ea0dfc0b807cf3d67727ffb153de6"
+        },
+        "bridge.lamps.gz": {
+          "bytes": 213368,
+          "sha256": "ce2d425d1afb7798e62785c8a7186a688d6a753afbb429656aae79f0b470cd25"
+        }
+      },
+      "seconds": 39.1,
+      "finished_utc": "2026-12-15T11:46:23+00:00"
+    },
+    "gate": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "f61b3642b30ac3c1839a02e91193506b9507ca4d3c7cf68dbeaabd73a48c48cc",
+      "emitters": "5048315cc9bd39e4af925799f105c07a7759e977ee7e0b8c237b5aea9936b548",
+      "files": {
+        "gate.bin.gz": {
+          "bytes": 509493,
+          "sha256": "29b66c8e7a2b5bb160f94f430c6519227d980accde052cfd2ad8e6b107a9cd03"
+        },
+        "gate.lamps.gz": {
+          "bytes": 83635,
+          "sha256": "83bd46bf1a90aef337b78d3a93c8816a1f7aef9c2004e9a49b392220d788d4ad"
+        }
+      },
+      "seconds": 23.68,
+      "finished_utc": "2026-12-15T09:05:56+00:00"
+    },
+    "comfort": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "75b6dd6987c937cb3ad09bc34f8156df10f8b6d1d6b4d1b45a28877f0d326dd6",
+      "emitters": "e4623bc094bccfbef970ac3e85a0d6c18f661e259fcb1f7ff90b82d266d9243a",
+      "files": {
+        "comfort.bin.gz": {
+          "bytes": 483333,
+          "sha256": "091f9e2a649f6b0e240c7a329dc041cb529879750cc177101cd49749b3d68615"
+        },
+        "comfort.lamps.gz": {
+          "bytes": 189580,
+          "sha256": "b1d5eec70bf715e2e8e7af81aad56ce26772c3fb35fd2e533c357ee692555bb2"
+        }
+      },
+      "seconds": 43.44,
+      "finished_utc": "2026-12-15T01:51:11+00:00"
+    },
+    "store": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "3c1023e1308572cb5067c1939ec726c69126906be0361985186077bb7eaa66c5",
+      "emitters": "47ca65a8c781fd4483b29d2f92d7b1ff96fc857a78e7a94bf6a74b40ad3ddf3d",
+      "files": {
+        "store.bin.gz": {
+          "bytes": 629315,
+          "sha256": "b7900403a909058c46a1ac4b900065ae0d7c5abe9d929332e8b3608fc35b41b7"
+        },
+        "store.lamps.gz": {
+          "bytes": 205735,
+          "sha256": "1fbd1fb018183a9bcda7b7ca2a5ce4cbe08b4f9c344f200512ce406ae6c6933a"
+        }
+      },
+      "seconds": 74.24,
+      "finished_utc": "2026-12-15T01:52:25+00:00"
+    },
+    "west": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a88a3e2f47595a115056660e79fcc0fb5d94ee14a1e7be6d02aa0bacddeec9b1",
+      "emitters": "3b39fe128c543185bad69fed9f2bde947a1f6cd86fe8fc5711ea812d7ab68e9b",
+      "files": {
+        "west.bin.gz": {
+          "bytes": 600923,
+          "sha256": "08c40d6c7c958418f052d3f44ce44887723dd7e77b48a4f01e264784bdcb48b8"
+        },
+        "west.lamps.gz": {
+          "bytes": 148607,
+          "sha256": "4dca08a074bf36915d135a9a92ce4f91670d6a4bf69e78b33088884893238a13"
+        }
+      },
+      "seconds": 36.34,
+      "finished_utc": "2026-12-15T01:53:01+00:00"
+    },
+    "camphor": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "12056bcec7672198a68a79441f91d8f8f35cb159f582083c1d7f2f90f41a4503",
+      "emitters": "2e277d0e417731eb37eac06cc1c1f3fd19ae5a62be1813196b86b270628f7edc",
+      "files": {
+        "camphor.bin.gz": {
+          "bytes": 624137,
+          "sha256": "f6d720629c3b77938872993b9c6af4449be9211e74ca49bb842cef741efbe8a0"
+        },
+        "camphor.lamps.gz": {
+          "bytes": 254346,
+          "sha256": "5e02091ea5f679228e3c1447eb0be49ab246427c6f6fc47742ba06e32d41cad9"
+        }
+      },
+      "seconds": 31.23,
+      "finished_utc": "2026-12-15T01:53:33+00:00"
+    },
+    "terrace": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "e903f36e935d65eef2ceaed1379061598530b79b85619c46e0e3dc0f8561d030",
+      "emitters": "ee9912d1f4aedfb9e44f1cabc4e87721fc5179f2b62d231af447641ce582120c",
+      "files": {
+        "terrace.bin.gz": {
+          "bytes": 513887,
+          "sha256": "f73fed65ab3c1717864a9ef08a180223a43198086277c71a98c9ee4f22828a73"
+        },
+        "terrace.lamps.gz": {
+          "bytes": 195993,
+          "sha256": "277ed96d791a21327db19ab4ab49ca0965f8885a6e63cd764fb59fc7d8529315"
+        }
+      },
+      "seconds": 28.28,
+      "finished_utc": "2026-12-15T01:54:01+00:00"
+    },
+    "yudu": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "315485553b08e0f062553d9f129c0c33fcbf869b071719fe8b8a867a1372f05f",
+      "emitters": "4280cc0ec8de4a39c825a4d9e8c833607fede1e7b190591329a4ec58ad435d95",
+      "files": {
+        "yudu.bin.gz": {
+          "bytes": 566873,
+          "sha256": "bd0715b7b885f69a1e46ad8da47cdd33a26a342623f35e9f2ba0f27120c17fa0"
+        },
+        "yudu.lamps.gz": {
+          "bytes": 205374,
+          "sha256": "74c0d9d9b55f19283b1e98d923961a670b509186be673a7664520150aa502a3e"
+        }
+      },
+      "seconds": 36.98,
+      "finished_utc": "2026-12-15T11:47:05+00:00"
+    },
+    "service": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "6a83b8a87cf2f8e94089df0016d5e1e1329359fedd0340c0732910eefec55fb3",
+      "emitters": "618f82e8b7fd586a6b3a5a646f55fc68d14c953d95533ab9b498396aba2a1e19",
+      "files": {
+        "service.bin.gz": {
+          "bytes": 483225,
+          "sha256": "1040ecd5bd608ef34079c690bc61fd61001156a3879b297cfea56ca894207c5f"
+        },
+        "service.lamps.gz": {
+          "bytes": 159408,
+          "sha256": "e5f426709d76e1c9115e499409a9c9bb678cc379a19a643189e86c65e04ad9c3"
+        }
+      },
+      "seconds": 27.5,
+      "finished_utc": "2026-12-15T01:55:06+00:00"
+    },
+    "power": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "2fac826e12c63dd2920bcb337ea60cc195b519b4ec7ae8c7da4c6e7cdd15d256",
+      "emitters": "42de0ee8e89130d03918059cf627d1cc6eb6d887717e236bbffe959d81d1f53e",
+      "files": {
+        "power.bin.gz": {
+          "bytes": 556711,
+          "sha256": "8f3c47259f4c38524c0ad9d1010220528856c05a79e290f6b27df4cbf911a0d5"
+        },
+        "power.lamps.gz": {
+          "bytes": 226066,
+          "sha256": "1d5414b58760fc39f1eee9fd9ffba94f2d4f68bcc844433e3fe4e106c66fdaef"
+        }
+      },
+      "seconds": 41.4,
+      "finished_utc": "2026-12-15T01:55:47+00:00"
+    },
+    "justice": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "e8ab4fda8bc55ad791d6f6b537e34015659406621ff7612a1399ffc4789b5c50",
+      "emitters": "f3aa7f10bad6a86a9275c6d456a971b0ace55d889a094ce2d93e18f66207ee4a",
+      "files": {
+        "justice.bin.gz": {
+          "bytes": 491364,
+          "sha256": "3fb1b2639a19c73e8f00c54b254f110d4b5726495445c5fd227d6f5dee0de6c6"
+        },
+        "justice.lamps.gz": {
+          "bytes": 195881,
+          "sha256": "be73fcba52812b60253ef7a8ee9212015261057bbe25bb663e58b8c8042c9295"
+        }
+      },
+      "seconds": 35.56,
+      "finished_utc": "2026-12-15T01:56:23+00:00"
+    },
+    "college": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "6a1464bc792c866611100e0695c2f640d38a234e9582708ea7d96ebb007e4e57",
+      "emitters": "5abb45d3db79f38558d06330225ef558c18af9077e18458186081c62810be978",
+      "files": {
+        "college.bin.gz": {
+          "bytes": 507343,
+          "sha256": "3bc0fb2ee098566c890d2a2c4188da9d4fa026e771eeb94de7b05883af7e811c"
+        },
+        "college.lamps.gz": {
+          "bytes": 159528,
+          "sha256": "ad94cf3839e23cd1a31b42160803cb46de9bc58c5804ebd9b968c6e6bb575419"
+        }
+      },
+      "seconds": 32.92,
+      "finished_utc": "2026-12-15T11:47:41+00:00"
+    },
+    "irrigation": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "3d22370a6710c41e1c91257fa55c77ddfa592ff083524f5718d83edf8ff62d70",
+      "emitters": "ddf9861e0f91ca1c238c9cc2a4cb899d45cd5454012b2234b4b5104b8cd10f55",
+      "files": {
+        "irrigation.bin.gz": {
+          "bytes": 563605,
+          "sha256": "21834fe2ff27db4aba2b7e02ca412d4258fd936cca98f5645a54a734c016c37d"
+        },
+        "irrigation.lamps.gz": {
+          "bytes": 249102,
+          "sha256": "f3a5d2c54cdb1498d55279ba7e097e963ec458f9f2c4d5d008a2d0a443d9ec8f"
+        }
+      },
+      "seconds": 29.84,
+      "finished_utc": "2026-12-15T01:57:23+00:00"
+    },
+    "ginkgo": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "770355f86638249fa9ba7c1cdefd3464af8f345ebc206feebc93e20e35c7df43",
+      "emitters": "3545b3394af8d9640afe3031330cb479fee6d239b04d2f9ad70e3cf2c7c3405d",
+      "files": {
+        "ginkgo.bin.gz": {
+          "bytes": 630399,
+          "sha256": "9b9194659c03af2aa5b98fe8b67874014eb14df361c38f36130d48bda0e7b62c"
+        },
+        "ginkgo.lamps.gz": {
+          "bytes": 271473,
+          "sha256": "f502a9f88eb719ffe45f32dfd8448361e4602446fe326f04a383807b6168bece"
+        }
+      },
+      "seconds": 37.47,
+      "finished_utc": "2026-12-15T01:58:00+00:00"
+    },
+    "south": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a3ae49722cfafa523a9498946998e92b305dacbe7dcfda168f5bf44cbb061606",
+      "emitters": "3083e65d59ebe69d1378d7c73affca7eaa5a3b88e318ab3eb340454dab872487",
+      "files": {
+        "south.bin.gz": {
+          "bytes": 561546,
+          "sha256": "acdc355614c232e0a81039214869168ac5b2ffa6adcd5579a5d581e2cef7049f"
+        },
+        "south.lamps.gz": {
+          "bytes": 182725,
+          "sha256": "9dcf88ecc8e1843469413b3b0e2d84f6e2d0655d9209c0d5633815999d10c89e"
+        }
+      },
+      "seconds": 30.43,
+      "finished_utc": "2026-12-15T11:48:13+00:00"
+    },
+    "hongjun": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "b41b7a83c52cbd11b5c1fd91527e086fa49cfdbea6472bdba2c0d468f0638a73",
+      "emitters": "6c290cd7afde77f82e43d6abdefefc64356086979d1a320acfca2c3f1f55516a",
+      "files": {
+        "hongjun.bin.gz": {
+          "bytes": 556321,
+          "sha256": "e4505835b0d6172aa4840cdcb3dcaecf935f1d78decb6e485d6884791f39ee13"
+        },
+        "hongjun.lamps.gz": {
+          "bytes": 67805,
+          "sha256": "b81a8791e0065d9b11f81fe97ef81d9cc36c2fff2e4a9e0592b2449273be6ec1"
+        }
+      },
+      "seconds": 29.25,
+      "finished_utc": "2026-12-15T02:00:35+00:00"
+    },
+    "inn": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "2a91e7ccdc07e92252ac2705584fbf8a8d82fd74419843e74808bb72d5f9bcb9",
+      "emitters": "99072a2f2b381a4eafaec078484368ed04e15eba44c236e3ad91b7c9bf17287f",
+      "files": {
+        "inn.bin.gz": {
+          "bytes": 636348,
+          "sha256": "e4d376a7368e7d4b78cfbf823799b3748a14a0a69a54eb25629dab2130546fde"
+        },
+        "inn.lamps.gz": {
+          "bytes": 164177,
+          "sha256": "0969499dc4215385222a95a220fd9710132f725e60dd3fabfdc8300037ad2210"
+        }
+      },
+      "seconds": 40.51,
+      "finished_utc": "2026-12-15T11:48:54+00:00"
+    },
+    "hostel": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "73c9c45a2e2f4c60e249be97c5cbbbf722f84ac7b05ea15e1d8b5ba9e0063e49",
+      "emitters": "27ce466e30f4bc3579709a4f13386ebdcd70daee23df9de9a3bd099f61918a97",
+      "files": {
+        "hostel.bin.gz": {
+          "bytes": 459730,
+          "sha256": "7fbdd7315c5c1c05bdc028467c66cff290b7fe06341356dac9f343f53477dfb4"
+        },
+        "hostel.lamps.gz": {
+          "bytes": 125522,
+          "sha256": "f24352e04442ff55f5fd989d8d87addb69ced0bb266f1b87d3d8f50df947ef43"
+        }
+      },
+      "seconds": 24.51,
+      "finished_utc": "2026-12-15T11:49:19+00:00"
+    },
+    "huafu": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "ded8cc3701e3d2a1ad7edae26d2a3081603f53e6aa5b6dde4aa8a11b4271d844",
+      "emitters": "f29ba5abdf41a71ebdbb78fa084d8ee2a094e79f81b4ce5fbf703468f4288f97",
+      "files": {
+        "huafu.bin.gz": {
+          "bytes": 549139,
+          "sha256": "b4b0d3710215b6699f48597c2272a8564ad2ae8421d34f2b2f0d2c0f01fe7835"
+        },
+        "huafu.lamps.gz": {
+          "bytes": 227562,
+          "sha256": "7db9e21768b54207904ab318c0782944d75782f524520459767a4929244c47cb"
+        }
+      },
+      "seconds": 164.09,
+      "finished_utc": "2026-12-15T02:04:29+00:00"
+    },
+    "shengdian": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a5505aa7d2609f6858aff6bd1bd5e6fd112e094792a5d77eb27cc1f2d0de6882",
+      "emitters": "a09b9a908a16c11093d93e0dcba6f23bdeb1a89480e974a4fffda13d7326707f",
+      "files": {
+        "shengdian.bin.gz": {
+          "bytes": 607667,
+          "sha256": "f604f072ebf32b9ce8928ada9f248a69ea967a3ebabef6e095aa20ac2c1fe38a"
+        },
+        "shengdian.lamps.gz": {
+          "bytes": 182183,
+          "sha256": "c6e729a512e4be404eb6041faa7ed049ea875c19c5a2ae7f700bdb3a9a9d7252"
+        }
+      },
+      "seconds": 31.48,
+      "finished_utc": "2026-12-15T11:49:51+00:00"
+    },
+    "sunny": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "4503179577a8525b8922101b5174551d4ba3653fb2becfa26fa1dea2566adbdd",
+      "emitters": "76917e74f0c6403b7622799091a0dfc1cc459f74122c14e16aa65ab5960a31bc",
+      "files": {
+        "sunny.bin.gz": {
+          "bytes": 563146,
+          "sha256": "7dd103a1b4badfe0c146ab6f6b2931717157a4acc7ea7e7cd19c9e5934a56e3d"
+        },
+        "sunny.lamps.gz": {
+          "bytes": 182518,
+          "sha256": "a08785c3078f1610811da70b597207608ab5cc790b57249eb018bf53dbaec4dd"
+        }
+      },
+      "seconds": 36.17,
+      "finished_utc": "2026-12-15T11:50:27+00:00"
+    },
+    "bridgewalk": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d8c65fafb57781ff9882426e9d354138a86c9f318558a76e1765c2fd776ec8b0",
+      "emitters": "f239efd02ddc6690a22018926d55cc7576dea299c0802f845f469150f7ebbe07",
+      "files": {
+        "bridgewalk.bin.gz": {
+          "bytes": 576616,
+          "sha256": "1bbba279747c003e6cbf4a123ecbc4304859c1dce01161dd27fc44f90cca4ab8"
+        },
+        "bridgewalk.lamps.gz": {
+          "bytes": 273045,
+          "sha256": "2476fe470c8d465e66ff262a1b58a65f4b881037faf4ad202a116bb8f79f112e"
+        }
+      },
+      "seconds": 32.08,
+      "finished_utc": "2026-12-15T11:50:59+00:00"
+    },
+    "road": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "0d73498c097b09b494a6483cf3727649e4fafd59fcd449ffc51de5dbac99ed4d",
+      "emitters": "0af51c9868e1a852878a015291aedf0630b09790643b49e92fda9883f945274d",
+      "files": {
+        "road.bin.gz": {
+          "bytes": 544371,
+          "sha256": "1636080357145759eaecd4f540712052dc3b4906385b9d244ca71c99bbdc60a4"
+        },
+        "road.lamps.gz": {
+          "bytes": 203645,
+          "sha256": "2cfddd97117e3efb8cef9079e35838d6849b76f36113c56de5f67b7de63302d1"
+        }
+      },
+      "seconds": 26.43,
+      "finished_utc": "2026-12-15T02:07:18+00:00"
+    },
+    "clinic": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d95945afb77e915cfdde40f1659cb93e6ae251b66fe36f9e06e898a23ddc824d",
+      "emitters": "fe868aac527b4f5c1bf7c6667f4f25d7178be1bb195c3e29025246520ace2eef",
+      "files": {
+        "clinic.bin.gz": {
+          "bytes": 583860,
+          "sha256": "2c1b67cf8d919faeb2b4ba361581361820693a2e702e24ffd4eee9b067837899"
+        },
+        "clinic.lamps.gz": {
+          "bytes": 182546,
+          "sha256": "7f6a3f58f194eb67df003d6d61ee205e48de140b2c2ca9a6f99e82f01849ebd9"
+        }
+      },
+      "seconds": 29.59,
+      "finished_utc": "2026-12-16T03:10:53+00:00"
+    },
+    "park": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d672712a0a1093c1702f21fbf88ef9bf9d8106ffb72e2b795e2b4bd1f8fc55d8",
+      "emitters": "484451183987f897cf9ad28b634d42323957f6f8fb6547e0f45fba6a15cd2d35",
+      "files": {
+        "park.bin.gz": {
+          "bytes": 554528,
+          "sha256": "428ac98136496c6aeaa34f0b269a51d81fb145a94137b9bd2bfa872a8b17506a"
+        },
+        "park.lamps.gz": {
+          "bytes": 247607,
+          "sha256": "1b77737a3c57ba71130fea09eea65f7b08f66cbe37c5f7b49e221091f5f254b0"
+        }
+      },
+      "seconds": 29.72,
+      "finished_utc": "2026-12-15T11:51:31+00:00"
+    },
+    "spring": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "aed7eb60943c0961edef9cdddfa57b2e4d0afdf6d17245755ae62b73b453b873",
+      "emitters": "047f262af5b49333c6fc008b20b4b444709ffa13d844bcda9868fcbfef7f3d20",
+      "files": {
+        "spring.bin.gz": {
+          "bytes": 676435,
+          "sha256": "6c9773fb31d014f3ea9a442ef94460d70f4c786a4bfa25b8b4942dae07d03855"
+        },
+        "spring.lamps.gz": {
+          "bytes": 311222,
+          "sha256": "113a9d6ca0694b63afcdaed58c05cbd7993aa1958c5ef7604bbecfccf753a9de"
+        }
+      },
+      "seconds": 29.49,
+      "finished_utc": "2026-12-16T03:07:53+00:00"
+    },
+    "cafe": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a18f072c17b594fa740eae024bb6c5939fe6496364f236b88cb855da0caa04ad",
+      "emitters": "cfb15d06d32dc58fb8ad30849f5e6997d2765035d8e7518bf8a52c89276a1fe5",
+      "files": {
+        "cafe.bin.gz": {
+          "bytes": 502797,
+          "sha256": "df4b95fc911dd7406ff0d605dc6bcfc33466e7314320304f26f2fe62fac6b679"
+        },
+        "cafe.lamps.gz": {
+          "bytes": 326512,
+          "sha256": "d63b610c5c9595de8fe2fc3cb1beec246477be6f77de27aac24e3b87f9436bc3"
+        }
+      },
+      "seconds": 46.12,
+      "finished_utc": "2026-12-15T11:25:49+00:00"
+    },
+    "hejie": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "6d580bf866be9c55a0df3e5371f486ad08fa45ba32a77c940795d92a0d5ee4b3",
+      "emitters": "d5669ecb6d496af639af633520d7a3a482f57017c77bc2944f6304628416133b",
+      "files": {
+        "hejie.bin.gz": {
+          "bytes": 631834,
+          "sha256": "50a03847961c1f75e7d632ecdd21f748678b22e933ca899f5050676706e53bf7"
+        },
+        "hejie.lamps.gz": {
+          "bytes": 271773,
+          "sha256": "297454415d44e86a0ddf8accab4da0fdb05b105b62e7724267e600402ef9b6a1"
+        }
+      },
+      "seconds": 42.3,
+      "finished_utc": "2026-12-15T11:26:31+00:00"
+    },
+    "banks": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "33bf669e9109b5a9bc3bb08596527971f1b80dc0e2af6debf6b593da6d4804b2",
+      "emitters": "92513a21a7294a711f697e99ff95fcff31eab980e9b44b494acdfa5c89b86c73",
+      "files": {
+        "banks.bin.gz": {
+          "bytes": 644877,
+          "sha256": "46dbc516e7c21d93b5cf3c2c49a7b0b041396895b4c5fc515bd66c74d74b0ab2"
+        },
+        "banks.lamps.gz": {
+          "bytes": 192155,
+          "sha256": "2b9bea769a037ce1c886346fbe9a9b23f7f2a40604904166aec5107819552334"
+        }
+      },
+      "seconds": 34.63,
+      "finished_utc": "2026-12-15T11:52:08+00:00"
+    },
+    "north": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d8333092ea26552086793a9633aabd652389aaf0035cbebe4d2099c29703d688",
+      "emitters": "7c699b6bc1058eafa5e18eb20ced98164dc401117570af462fa15007296c6c35",
+      "files": {
+        "north.bin.gz": {
+          "bytes": 618755,
+          "sha256": "e3971886641b3363021c7cf85629666c7ec9db57d45ee4b26ec2bed1ad5aebe7"
+        },
+        "north.lamps.gz": {
+          "bytes": 269542,
+          "sha256": "38e9ba62382513ee94b3aebbe120199b25de908b9787db668f5dda01df253c78"
+        }
+      },
+      "seconds": 35.1,
+      "finished_utc": "2026-12-15T02:12:29+00:00"
+    },
+    "minzu": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "04221532bf7e0f1a3b940abd10fdd4b26d95cc14de350b3fd7a18763b82ed5d2",
+      "emitters": "d5e669d713f018215d4fa1a1d681a60bfde42cfd2cf63552fcf87c99bdef49a3",
+      "files": {
+        "minzu.bin.gz": {
+          "bytes": 625827,
+          "sha256": "fbb3688bbf34d1bf8e77aff61dbd2627507fde32280b489f8118824df2c05ba6"
+        },
+        "minzu.lamps.gz": {
+          "bytes": 203527,
+          "sha256": "f45412bf6bdb4f7d5d88105756335fb233cdf81fc00f3ef7f5483739b0b23ca1"
+        }
+      },
+      "seconds": 35.92,
+      "finished_utc": "2026-12-15T11:52:45+00:00"
+    },
+    "yuzhu": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "ae946d4990dea98e50f163331436583fa05a9734ac6774d0641c25d81999e3a5",
+      "emitters": "dd7dbf2d85133bffac6dffe731bb5eed1f57b73577c0aafbfeccc34e7b5f79e9",
+      "files": {
+        "yuzhu.bin.gz": {
+          "bytes": 613160,
+          "sha256": "bd7e49ee71bbfc3a8fa164b08cdbd5869faa2db7be353e02281b491ef163b451"
+        },
+        "yuzhu.lamps.gz": {
+          "bytes": 201885,
+          "sha256": "2106b76b99e928abb09af07f13ff7cb68cc162acc80bc709b945ed0dddb994d6"
+        }
+      },
+      "seconds": 30.73,
+      "finished_utc": "2026-12-15T11:53:16+00:00"
+    },
+    "tang": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "e5ae408c6e05b96cc157b20ec2cd0e9dc2b29dd68899e82c336741d325d6b2af",
+      "emitters": "bcaa89359a32e24e57204c7702e18a52d155641502a8cb8377f5f65a11f8bff0",
+      "files": {
+        "tang.bin.gz": {
+          "bytes": 648114,
+          "sha256": "989f72703c1a16c07495523104ff569c3958c289d9de483024ec6f0cf215aeff"
+        },
+        "tang.lamps.gz": {
+          "bytes": 234721,
+          "sha256": "bb6231af4f4aaa829b12a0bbfc9392c861038d627141a7ce132f8857c4e3b2de"
+        }
+      },
+      "seconds": 37.48,
+      "finished_utc": "2026-12-15T11:53:53+00:00"
+    },
+    "hongwei": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "07a11d585a07052a8c6b34b34329acfb57cc7656242cdaed75dfc8b8d679499f",
+      "emitters": "209cf6902460f65fc24703b32b5d6e55876b0291a84db3a12e5fd82c4a635823",
+      "files": {
+        "hongwei.bin.gz": {
+          "bytes": 642326,
+          "sha256": "176bee0cdd9dcea27e60c3a75c99d7405039e4ad638c837b1d29d43ed57df2fb"
+        },
+        "hongwei.lamps.gz": {
+          "bytes": 239136,
+          "sha256": "97fd26fd4246d495644553cf78d35f750f0de7b76c9f262b5f03f2c7747e2917"
+        }
+      },
+      "seconds": 35.26,
+      "finished_utc": "2026-12-15T11:54:28+00:00"
+    },
+    "middle": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a33f20f3beda27a65624831f357a5c94c3cdc16d4e39df9adb0be14450818e64",
+      "emitters": "e765f4ac73bea805b51105d9732ec9c4b416cebb4e4795ca7ee2f3f3179744b1",
+      "files": {
+        "middle.bin.gz": {
+          "bytes": 600334,
+          "sha256": "fd460321cf6fe4a81b5e69544731c45738b329d48a97f28877713563d8ea1a35"
+        },
+        "middle.lamps.gz": {
+          "bytes": 265641,
+          "sha256": "de03c654e890afdaac62b49b1e6eed08e6a48554e0f40071dc00a4c90acdaeae"
+        }
+      },
+      "seconds": 31.94,
+      "finished_utc": "2026-12-15T02:15:19+00:00"
+    },
+    "clock": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "5f5556cce6dc10ca5c29f367483123cc701ab775c266eaf5916ba03271c038dd",
+      "emitters": "69453eec6d3ab0da0eaa53a965480bde08972f2966ef1c98a65c448d4a1533ce",
+      "files": {
+        "clock.bin.gz": {
+          "bytes": 667669,
+          "sha256": "9e36b9bb5e7f1fe915c31ceecab8824a543127a8ef1397fe331c9923b3769981"
+        },
+        "clock.lamps.gz": {
+          "bytes": 272742,
+          "sha256": "01c1eb9fbae1392af21e33ae237b0f7339b34ab35fd3f93d946fa292a433c877"
+        }
+      },
+      "seconds": 35.93,
+      "finished_utc": "2026-12-15T02:15:55+00:00"
+    },
+    "dong": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a12befaaf54a904af3fae7969c363f241a551509b402518fe30f0ff838c2123f",
+      "emitters": "9cd9232419779f67b9b2f089dba12aba85a8becfaeaea2efacff447e852225a5",
+      "files": {
+        "dong.bin.gz": {
+          "bytes": 543749,
+          "sha256": "2e6963272fb41abac9d11c61d680ecc11a6667ff1bce6720f06b33820e701fda"
+        },
+        "dong.lamps.gz": {
+          "bytes": 188600,
+          "sha256": "62a9f9bb71905adb828caa04de1680eaa7a2d9ab7746e7f307e665b3b1cb2c5e"
+        }
+      },
+      "seconds": 39.38,
+      "finished_utc": "2026-12-15T02:16:34+00:00"
+    },
+    "hong": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "effa2894dd96237a4e6b031c4b54471464d428e26b08a1cbebc9106f7bfe2ed4",
+      "emitters": "46bbd44eda6508e8258c807ca5930c41489dde00748b9baa7d4566202e9e4610",
+      "files": {
+        "hong.bin.gz": {
+          "bytes": 551782,
+          "sha256": "fd60e031331aaecdda975f2d9bf65151f648bcd0aa2ff276a096f85a9d72e379"
+        },
+        "hong.lamps.gz": {
+          "bytes": 227774,
+          "sha256": "debf99c867c4e30d1d99dda65a94d3c51fbd2a8323fa5d7fe69b26318cc24c06"
+        }
+      },
+      "seconds": 26.93,
+      "finished_utc": "2026-12-15T11:54:58+00:00"
+    },
+    "bell": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "3a85adbfe70bc50e3abebb840fe732fcceeace48cb73465c6a8b2a50640777a3",
+      "emitters": "a922aad8dd3cfd44cf62a8839de3fb21e6a6d00db5ff5b73c392a7dc17a73a6b",
+      "files": {
+        "bell.bin.gz": {
+          "bytes": 538639,
+          "sha256": "8c83aa0ce325f8259b388a19bfdc627d0f82b4b9fee7b2fcbe0ae13fc6af633b"
+        },
+        "bell.lamps.gz": {
+          "bytes": 201276,
+          "sha256": "18461cb24c1aa9b6aa4f16bdff4faf1cae0d892fc8b40e5dd49789339e1f85e6"
+        }
+      },
+      "seconds": 97.79,
+      "finished_utc": "2026-12-15T02:19:04+00:00"
+    },
+    "liyu": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "610922c15162fb1108d583796396d8b3d49dba0bee1c2753bb260768a705f00c",
+      "emitters": "74008d86748460340863f5f2b6db7eb95d7799c007b858b525bc01b917127d00",
+      "files": {
+        "liyu.bin.gz": {
+          "bytes": 593922,
+          "sha256": "77f26ab5c3a9e87fec8f34c32b07dfa322a6a338e462f61ac5b5e23d5a8fb21a"
+        },
+        "liyu.lamps.gz": {
+          "bytes": 150984,
+          "sha256": "48be53772988131b9fc471941458f6db52832866dd214dda85fd40d7ce00c514"
+        }
+      },
+      "seconds": 28.92,
+      "finished_utc": "2026-12-16T03:11:37+00:00"
+    },
+    "mail": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "68266538c336de75481f6ee7fdfdeafc47949965011aa317c8132469c874bd7d",
+      "emitters": "b23becdfd4842ddf353be3c7af92b857daa273c295fa3105038c81a0d559cb0f",
+      "files": {
+        "mail.bin.gz": {
+          "bytes": 589092,
+          "sha256": "5035068d088461ed766d02b1072177106e6c3b1625f7092add13744b03c55d3c"
+        },
+        "mail.lamps.gz": {
+          "bytes": 213998,
+          "sha256": "e970c252f93ff2bf4d202dc055239369bfab144270516b38e38ff19d5aff177e"
+        }
+      },
+      "seconds": 69.22,
+      "finished_utc": "2026-12-15T02:21:05+00:00"
+    },
+    "steps": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "0dcbe30233cb13a5a03edb26557e1fe0cd9dbaef34fa24e352b501f47df6865d",
+      "emitters": "3d25a59e7f002cc5352a650574917828ad375b2244e99e49f7a78761fe174520",
+      "files": {
+        "steps.bin.gz": {
+          "bytes": 437070,
+          "sha256": "c196813ddf8662803f4b8d46f8ac0db3ac050503922680a2f41852fe29e9f4b9"
+        },
+        "steps.lamps.gz": {
+          "bytes": 93233,
+          "sha256": "092ef784d953ae92bc160ea9375c620fee1e93493a90d94b38f39aff164dbc32"
+        }
+      },
+      "seconds": 25.59,
+      "finished_utc": "2026-12-16T03:12:03+00:00"
+    },
+    "fish": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d73838d4f6e8aa09b4b4e905527f4d485cecf93c5f05fc616c18383dc0dc406d",
+      "emitters": "0ac617f65bf72f62e6e6d3f85dc47e91b4cc9e9cd12a6c8969a148ccb7427f5f",
+      "files": {
+        "fish.bin.gz": {
+          "bytes": 636193,
+          "sha256": "f85d7cd4aecd088c5e3566b5bf5c5ae00eae98608e525d4a12336873db07e251"
+        },
+        "fish.lamps.gz": {
+          "bytes": 229063,
+          "sha256": "0ec5e54ddc5df096731cdb9da544a2aa086bf27959ac03e7336141dde5df4588"
+        }
+      },
+      "seconds": 37.04,
+      "finished_utc": "2026-12-16T03:12:41+00:00"
+    },
+    "post": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "2d0219414e8348a4b9efdfc81df5558a59737c3e3997d2a7340eccb525388129",
+      "emitters": "698e3087c6beaa11bf5753e3807534d2bddc6847e0ceeb6d563642acaea0402a",
+      "files": {
+        "post.bin.gz": {
+          "bytes": 574276,
+          "sha256": "f2d53bd9d9cc0c7708f27ee0a3f7a17ae26a03b9b02e66e6262f25a311a2df93"
+        },
+        "post.lamps.gz": {
+          "bytes": 213497,
+          "sha256": "b808fb49441cfcbf9960f603a49caa3c652b66ca23291bcd10e0dbf84aac28fe"
+        }
+      },
+      "seconds": 27.46,
+      "finished_utc": "2026-12-15T09:07:01+00:00"
+    },
+    "hotel": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d5b042838cba3d026226e4db71bb787ec3e4c81b2832f97b70255531abe422fa",
+      "emitters": "58e5f62084aeb990d9fe6b042e62b56f3bfce0af175e1df12efa9925efadc2ca",
+      "files": {
+        "hotel.bin.gz": {
+          "bytes": 600259,
+          "sha256": "bb392871ffbb58d4256148376a71a7f993b7229f64279335ce715a9e079b5edc"
+        },
+        "hotel.lamps.gz": {
+          "bytes": 261428,
+          "sha256": "8e1aebfddccef673703118a1bf32317cc2f1b7ad8fee46ca17587c64e07acdd0"
+        }
+      },
+      "seconds": 31.51,
+      "finished_utc": "2026-12-15T02:23:11+00:00"
+    },
+    "garden": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a3ee89b19d6be7a30b7a0995ec95602de1df0db79984d3ddaa424c7115779035",
+      "emitters": "c5e5efa8d8d1e501479c6f9941d71f50d8bccbeae45ea69a733ebfa480c82afe",
+      "files": {
+        "garden.bin.gz": {
+          "bytes": 576103,
+          "sha256": "e4aebf9e13ff99e05bb8e219af26d28045016b1a0e7deb1ded741df8553b7d9a"
+        },
+        "garden.lamps.gz": {
+          "bytes": 149391,
+          "sha256": "91522a4eed05e61b24405ffabed7cb6bed644869475585438f83e3b6fae9e661"
+        }
+      },
+      "seconds": 31.16,
+      "finished_utc": "2026-12-16T03:13:14+00:00"
+    },
+    "bankS4": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "cef81a511304f447a82086ec3c6e4cbaae614b3f45f0704ed999f73bdc34e868",
+      "emitters": "d40083f1825a8f203ca51096d058f220886c2a6745a11a43dcaaef2ac4c1d72c",
+      "files": {
+        "bankS4.bin.gz": {
+          "bytes": 570362,
+          "sha256": "2746ccb8a1e4634390cb2a9ee2a8f61bac62257f07ecf769bb322ae620fdacd7"
+        },
+        "bankS4.lamps.gz": {
+          "bytes": 219533,
+          "sha256": "8344234d86cfcd3d951254b05787fd987d7b650b4354d2b769986b0ef3a7f3ae"
+        }
+      },
+      "seconds": 29.18,
+      "finished_utc": "2026-12-15T02:24:08+00:00"
+    },
+    "bankS3": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "3f93af42ed45a4bca618ab73744577cfc03088e6080081f09383de5bed878510",
+      "emitters": "b9a75392e674cef3e0a80aaf301fc5e1b79f9624dbddfe86a8f6681db2e06f49",
+      "files": {
+        "bankS3.bin.gz": {
+          "bytes": 598422,
+          "sha256": "31b6da2ca5b2a06fd73be37cef82d309663628ffb7b94c7fabd1fc9ece8414bb"
+        },
+        "bankS3.lamps.gz": {
+          "bytes": 237978,
+          "sha256": "d4f76812abc59e8e38105b0a9a9e0585108efb94c6a9e2dc4ee75b4720417343"
+        }
+      },
+      "seconds": 30.46,
+      "finished_utc": "2026-12-15T02:24:39+00:00"
+    },
+    "bankS2": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "c62e1f1e5b382a1677346307782b34a42b401a9f5c51c9852040616cf10769df",
+      "emitters": "04318b1af8fc5e7d11031ee73b66df98798eeaab228d941793cced7a12a8db86",
+      "files": {
+        "bankS2.bin.gz": {
+          "bytes": 602236,
+          "sha256": "385b614de50478c18740fdc95a5791d013d2ba28ed6911408021e52d58ee6476"
+        },
+        "bankS2.lamps.gz": {
+          "bytes": 246081,
+          "sha256": "2390cb5da7a788208b123ec746d442b82e09b6eea59d4b7c133c889d9d402924"
+        }
+      },
+      "seconds": 30.65,
+      "finished_utc": "2026-12-15T02:25:10+00:00"
+    },
+    "bankS1": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "9ba6dfa3beac3d89527b152d82c692c80c9649d65f29bddb7bbd4c35bade6d99",
+      "emitters": "5e8e82d8578a63da252d3ff335bd388fd53435609172f5bc32a5bc6d689db1dd",
+      "files": {
+        "bankS1.bin.gz": {
+          "bytes": 614235,
+          "sha256": "d4058ef1ad8af55f84bc135eaef9d26885b833d584d35afc1bf5f480f54bafcf"
+        },
+        "bankS1.lamps.gz": {
+          "bytes": 258777,
+          "sha256": "e562f28ef20f5b6e8df1102cc4cb3eb7fe020b0953f9d5232c07c8e768c32de1"
+        }
+      },
+      "seconds": 31.43,
+      "finished_utc": "2026-12-15T02:25:41+00:00"
+    },
+    "bank01": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "8e0d41abc9c16753ac3a1a64ad77c2ec6754476c87192b101b8e0cc7c1fe2e7e",
+      "emitters": "11da80e8ed9b00c26764daf1038f2a0ef90da6171e2be85df8db797f9ef228cd",
+      "files": {
+        "bank01.bin.gz": {
+          "bytes": 619719,
+          "sha256": "414b16357f116e64cf5bf37d0346b9cd0ca4417cb696f59f1b2123b1b818963f"
+        },
+        "bank01.lamps.gz": {
+          "bytes": 227742,
+          "sha256": "8eea7cf95d28a0266c05f1b6e38e4d2d735aca320fd6bde756546584193c4c0a"
+        }
+      },
+      "seconds": 29.95,
+      "finished_utc": "2026-12-15T02:26:11+00:00"
+    },
+    "bank02": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "d377937a588b2307206b7b02c28352691c9855ecf17b1fae5c62ff914a4f5975",
+      "emitters": "9a02ffb786e62c30453e62fa814435b3546ff36406b658076e02cd62c6526422",
+      "files": {
+        "bank02.bin.gz": {
+          "bytes": 646620,
+          "sha256": "8d4bf9a96e333ef20030debeff191b005284b7867ac054cfe68af4d79c97026c"
+        },
+        "bank02.lamps.gz": {
+          "bytes": 244610,
+          "sha256": "5e1174d4f414e5817822b4f47487f0002434b1efe6c4a3b0f23a028291a017b8"
+        }
+      },
+      "seconds": 34.17,
+      "finished_utc": "2026-12-15T11:55:44+00:00"
+    },
+    "bank03": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "c8b8884c21ffd7b60c6f5ba1a93d4c7d24c71fe5e70bc5ea300bd29ea1462812",
+      "emitters": "73eb4089fa4e710c6131c1824b969591ab56abe80b66195aa99668d9ba5e2bee",
+      "files": {
+        "bank03.bin.gz": {
+          "bytes": 662147,
+          "sha256": "08f1c2ecca58fb69c28f99e2c6dd6d02e627e08785e691f32714e16ad66f6133"
+        },
+        "bank03.lamps.gz": {
+          "bytes": 235376,
+          "sha256": "56d748f6052562cf9065922f800c7108bba616db28246815d3209c97e08fe6b8"
+        }
+      },
+      "seconds": 36.65,
+      "finished_utc": "2026-12-15T11:56:20+00:00"
+    },
+    "bank04": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "879c8eec85e7f454ff257761490639514a36e69a414dcced81b8292d6aec670f",
+      "emitters": "3385495d44ae4d8127160ca979b50c5a1c3c42aff244c4e8cbc3e3b83c2c153d",
+      "files": {
+        "bank04.bin.gz": {
+          "bytes": 633085,
+          "sha256": "4fb892500b01ad2dc572761a54c737ffea9077523289fca23cfb5b75a5e2af1e"
+        },
+        "bank04.lamps.gz": {
+          "bytes": 275497,
+          "sha256": "3d1301afea9bd20b908f24ece80b844e082b2f5b504b2e99840bc6493bcf9168"
+        }
+      },
+      "seconds": 35.32,
+      "finished_utc": "2026-12-15T02:27:54+00:00"
+    },
+    "bank05": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "a09ebc322a827c32313334a5d8fb517efd1430af0e164d1cf803b342ae239310",
+      "emitters": "aee3f37080036404989909bf907933ef39d1ab5e7a321deeefd4fab13bafdbf3",
+      "files": {
+        "bank05.bin.gz": {
+          "bytes": 626505,
+          "sha256": "c8422850664a3b98e86c1dba1b8fb7c7e41ebe420397502a3eea4380e66373df"
+        },
+        "bank05.lamps.gz": {
+          "bytes": 277647,
+          "sha256": "294871ae7f90f3d3c860ab7a007f05ea8878074710c71821efc28295122bbde9"
+        }
+      },
+      "seconds": 38.15,
+      "finished_utc": "2026-12-15T02:28:32+00:00"
+    },
+    "bank06": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "1751e9333c78f1e5e4025b40b096cbdbc1b8ec467e28bb6079a21cb33c9670de",
+      "emitters": "f7ef4128718562b8b47ae2e7e562f13d202d8d2d13d0a62ef59ef2f10e7cb8f7",
+      "files": {
+        "bank06.bin.gz": {
+          "bytes": 636639,
+          "sha256": "d0fa823d5170f67ecd5df678b8e71c5cc352bb445bbf93171f19ce6a4e178d7f"
+        },
+        "bank06.lamps.gz": {
+          "bytes": 230886,
+          "sha256": "fbd1bff10bb751b472c0f1ecd5cfa692d7b28b141aa0a97f4fbdf52627d50b8e"
+        }
+      },
+      "seconds": 44.0,
+      "finished_utc": "2026-12-15T11:57:08+00:00"
+    },
+    "bank07": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "ed5d383d584301f658c5be9bc8a0ca8061a19d34c5db4e9b54b0da570ff1a07d",
+      "emitters": "e37e28420467c8ef4ddf797dac60ebaada3597a634e4c5db3abd0bb424b660bb",
+      "files": {
+        "bank07.bin.gz": {
+          "bytes": 636930,
+          "sha256": "463d3e69a35a787add1dd4cfb5d6f89da49aedae3b15d7518b3ee17ee3728ecb"
+        },
+        "bank07.lamps.gz": {
+          "bytes": 277589,
+          "sha256": "6c47530fd93bc05ab415576b3828797800cd36dff2bf47b6b20ca7aae8b9c340"
+        }
+      },
+      "seconds": 34.84,
+      "finished_utc": "2026-12-15T11:57:43+00:00"
+    },
+    "bank08": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "b43c97243c372c1a113b6b2d05f8dcd5301d6429ff0e39123b547147557a60c3",
+      "emitters": "73dc21a21018a8d40b0d87cc2203871a77e545649d8074730696c5b847cade88",
+      "files": {
+        "bank08.bin.gz": {
+          "bytes": 652601,
+          "sha256": "ee0a2d0afc18a50334daa04f715e7001d6ad3339b220105769bc3daba652684a"
+        },
+        "bank08.lamps.gz": {
+          "bytes": 285390,
+          "sha256": "e72a15120a9f438e72ac0dc7f5939777d2959d3fc06766e11e5a1e3a9cc10655"
+        }
+      },
+      "seconds": 33.38,
+      "finished_utc": "2026-12-15T02:30:16+00:00"
+    },
+    "bank09": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "e847e4364e0f91d424a5c391a7ca269e2a6e9d6a66814ffe22e5f01b04912ca7",
+      "emitters": "03a982154983a3261935b1b3482f21ec261070ae8a7e8a0df7b848d840d1ee79",
+      "files": {
+        "bank09.bin.gz": {
+          "bytes": 667249,
+          "sha256": "082c93822df8a101a923ea8f2c9bd0fcb22944c0b4d771ebf902919b815a8bd8"
+        },
+        "bank09.lamps.gz": {
+          "bytes": 280433,
+          "sha256": "a13b82847f3e3721650251cbda4b1bb0fe704fadbd26cfdac9bab7696ac6c3c8"
+        }
+      },
+      "seconds": 37.11,
+      "finished_utc": "2026-12-15T02:30:53+00:00"
+    },
+    "bank10": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "1adb7b2948607eb1fdbab9048ed926fb2e0d5f42e1a49d4e3c51a300bd3eb64e",
+      "emitters": "56fe745990ba6d04e4435f56f675a4956ccd5bcee689cca1113394cfb3c56bd5",
+      "files": {
+        "bank10.bin.gz": {
+          "bytes": 617904,
+          "sha256": "fd79b83a2131da83d8434cba0c0e4389e31f85d56c5b024825e9b75b092246db"
+        },
+        "bank10.lamps.gz": {
+          "bytes": 279478,
+          "sha256": "3a8a44acfee9eba982313ecc9a1c439d18eab2724170f76bcff20e2ad60422d4"
+        }
+      },
+      "seconds": 35.99,
+      "finished_utc": "2026-12-15T11:05:18+00:00"
+    },
+    "bank11": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "45e66c89b9301be3d1ce3d1bbf853e1967ee091518e2766ad04714a8a37f8fd9",
+      "emitters": "6734fe1be2703167b4c1b82d75f8ed4d34f1507b14da06fcb689b74345593ab0",
+      "files": {
+        "bank11.bin.gz": {
+          "bytes": 626424,
+          "sha256": "7420b35828aebe8c4ec9b0965c9c1c3e8aa4b486445bbb65037da9b13e1c0811"
+        },
+        "bank11.lamps.gz": {
+          "bytes": 280830,
+          "sha256": "bd333f71d5b1c1ddca875c677d9788f24704a906837e49c59bfeea653dee5b1e"
+        }
+      },
+      "seconds": 36.68,
+      "finished_utc": "2026-12-15T11:58:22+00:00"
+    },
+    "bank12": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "c822e72cfacb21816f23fe972144e3c92d4e0aab7c914b157c036c1927ae144d",
+      "emitters": "0248a300b6235f80e8963393d058c3e232d10ff203b73ee9e24c52604ca9396f",
+      "files": {
+        "bank12.bin.gz": {
+          "bytes": 652336,
+          "sha256": "559a8fad92c0f3544a3a86088b2c7098866d9ac2a2287324edb9896969dd24ad"
+        },
+        "bank12.lamps.gz": {
+          "bytes": 222445,
+          "sha256": "2faead9cdb0296f0f7620e57edb151298e0765e0df37472ab85c33fabe465616"
+        }
+      },
+      "seconds": 35.24,
+      "finished_utc": "2026-12-15T11:58:58+00:00"
+    },
+    "bank13": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "1f0bc6d91b810a3c1235c038803b94107cf33945e7c90c2be5b3a747f9443b84",
+      "emitters": "d1bfd653f0036235b18da3d8d31778bceeeb466557ee6b67f37dde7eb352b8ed",
+      "files": {
+        "bank13.bin.gz": {
+          "bytes": 668597,
+          "sha256": "faaf1b5d703eab2148e4c43dfc0bc3e243f0a070dbdd78efd34fca0ce426f614"
+        },
+        "bank13.lamps.gz": {
+          "bytes": 282178,
+          "sha256": "9f9faffe694ad8c82324f11a204bd20256418d45c71b18360ca5784c87668171"
+        }
+      },
+      "seconds": 38.49,
+      "finished_utc": "2026-12-15T11:59:36+00:00"
+    },
+    "bank14": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "33f13087f7516c81bcc99403466d2fe993c25df795797fad40189eb5bf29eb33",
+      "emitters": "3e672ccc6dcacf4359886f94c987736f1c52692f0c7ef8142b8a73e916c47579",
+      "files": {
+        "bank14.bin.gz": {
+          "bytes": 622672,
+          "sha256": "42963095c948bfbf6ac1258e007ee698b826454b6e5484c254f4172bf9b5ebec"
+        },
+        "bank14.lamps.gz": {
+          "bytes": 287464,
+          "sha256": "98ff391376143517f75f0a1fa869f0543674e6954c730da25b0152b5e929cdd4"
+        }
+      },
+      "seconds": 36.26,
+      "finished_utc": "2026-12-15T02:34:04+00:00"
+    },
+    "bank15": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "614ceb28d0df74ceae480c6956671b1cc960c5896aaa5842ac9f748ef253a604",
+      "emitters": "b9bca43116f3fa707c60a8041b411e727092f312f6220d8ad0c92aa0647bf4c2",
+      "files": {
+        "bank15.bin.gz": {
+          "bytes": 661595,
+          "sha256": "0d7ff1b202e31729f6517cad55da6d43220c61a6c9cf3cd9a73608de2064d8b2"
+        },
+        "bank15.lamps.gz": {
+          "bytes": 277851,
+          "sha256": "06895abad19467a28fdaeb9196e4146c8a80127ec3eaa98e8af9b090b86a1829"
+        }
+      },
+      "seconds": 40.41,
+      "finished_utc": "2026-12-16T03:14:15+00:00"
+    },
+    "bank16": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "df51638441b83b2f7516f94a5bb41e041127e90c24c95899168a6d9bbd1e7d8f",
+      "emitters": "4a876bf1216d5cf7748ce09ae086120958bd4f4461c8f6bc00117ba9ffdf57f4",
+      "files": {
+        "bank16.bin.gz": {
+          "bytes": 630251,
+          "sha256": "ba23daa51114c7b210803ef31d1b7df1774dd0bdbd975fc94e2ac27e5a96188f"
+        },
+        "bank16.lamps.gz": {
+          "bytes": 280894,
+          "sha256": "b3d79ad54b5924a441346fe2c7e56b4a29c44190f2a57a7e9c4c762af618b162"
+        }
+      },
+      "seconds": 44.55,
+      "finished_utc": "2026-12-16T03:14:59+00:00"
+    },
+    "bank17": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "b65c41d75c8f5a60b536a53422681821f20d20d47dfbf556576f235d09022a5a",
+      "emitters": "6105dfdee7fd31a632182c7974fbbb02691b597798558a76977cebf4bcf2c5a8",
+      "files": {
+        "bank17.bin.gz": {
+          "bytes": 626551,
+          "sha256": "10b9385c9e75dccdff62d2dac959397c6506d2411cbc867c4a1992f37c02fb48"
+        },
+        "bank17.lamps.gz": {
+          "bytes": 282891,
+          "sha256": "3052cb08577d7692dc6acee3134b01de365fbf45089154d3a43d6b898fdb29d7"
+        }
+      },
+      "seconds": 46.09,
+      "finished_utc": "2026-12-16T03:15:45+00:00"
+    },
+    "bank18": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "e33df3f720e87989a5fb6c29d3bd53505f9f40bbd16e98b7e01ccdc4b9ec4218",
+      "emitters": "575ae71a6a1dd4748f2c5cce24d876627a65ff8f5b02d86fed7110848b5e4cf1",
+      "files": {
+        "bank18.bin.gz": {
+          "bytes": 652739,
+          "sha256": "ca117fe76532c2c6f2f2eb1b7a10f370c91cd569a232b88ea7610174ce4fa8f7"
+        },
+        "bank18.lamps.gz": {
+          "bytes": 268305,
+          "sha256": "9a9ce29fa8c03a5c9b059fdf298accd71589818ace40dffe4877bd6a448eb1c1"
+        }
+      },
+      "seconds": 37.94,
+      "finished_utc": "2026-12-15T12:00:54+00:00"
+    },
+    "bank19": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "0d5aa20f4b5f21aa03e86ff81435083627f18dbde1368657883d79675f6a9124",
+      "emitters": "69b50babb6b4b54b8c93324116b766763c01f68643ac51e43e8ed0125f88ffc4",
+      "files": {
+        "bank19.bin.gz": {
+          "bytes": 666236,
+          "sha256": "79e8b8474112dcbe48e80bcb3724b65777985e89c63db6e7ad156c487bc01d54"
+        },
+        "bank19.lamps.gz": {
+          "bytes": 282396,
+          "sha256": "763e3e5bc6508cba0aed1a6a80e97ce914a1d947b5ae0a17e6a461f931fe3682"
+        }
+      },
+      "seconds": 34.4,
+      "finished_utc": "2026-12-15T12:01:28+00:00"
+    },
+    "bank20": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "b8ebabdd33b3d5c96b0632b8b956feaa042a35c91a4d907d9bb90b5d1dd0bbea",
+      "emitters": "6b1b43d61f684036fef9c08ecd241893ef8e88210164055b0f55c1fd233a9f3f",
+      "files": {
+        "bank20.bin.gz": {
+          "bytes": 642921,
+          "sha256": "7c3c29bacf9e83e21d5ace9f22154d99d476a9fc139a3876302698c842a94d47"
+        },
+        "bank20.lamps.gz": {
+          "bytes": 276278,
+          "sha256": "9b761f07ad64d29610c4431ffcda6365c837c31ea5776dd9d3a62a63183d03b7"
+        }
+      },
+      "seconds": 33.57,
+      "finished_utc": "2026-12-15T02:37:36+00:00"
+    },
+    "bank21": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "bc76458611d6fecececa07eb78de394490d74f44640d5e549b61b7e9bbf689cd",
+      "emitters": "ba9540420a49e5aed9ca1d7e7ce33baf9b8f1c82243a4202afa0bac5ed6a878b",
+      "files": {
+        "bank21.bin.gz": {
+          "bytes": 648770,
+          "sha256": "e58ae754359f3a72842e9e108368f552eabf0b2cb4ac61f97cc86f60a7ffeb15"
+        },
+        "bank21.lamps.gz": {
+          "bytes": 268080,
+          "sha256": "257555c7bd635c7b1aee778bf798e4c48660c129d342e158b043509277164d14"
+        }
+      },
+      "seconds": 32.65,
+      "finished_utc": "2026-12-15T02:38:09+00:00"
+    },
+    "bank22": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "b87683392ffde80f395aa7098244b485eae0aa7354151b47edb38de3ff922a00",
+      "emitters": "e86df19aaed0a5891d05006acbb8ede995fbaf20eab4b649c57975761b2f0170",
+      "files": {
+        "bank22.bin.gz": {
+          "bytes": 669702,
+          "sha256": "e1bdd5a04967a79487214d887d126b6667e44ac55f1da69dea7d420e59c8f403"
+        },
+        "bank22.lamps.gz": {
+          "bytes": 267490,
+          "sha256": "f8e034540290f9b4fdd30e5355b5e0e820875c754f6ec1759b31b047d7225d33"
+        }
+      },
+      "seconds": 43.52,
+      "finished_utc": "2026-12-16T03:16:34+00:00"
+    },
+    "bank23": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "de5663fb4ad428ff67ca350e782796c0599543a7c934f6870e824c2706224e56",
+      "emitters": "ea8d37a9a5c660d0424ad186ba6c3909b3d6993550832d292e3e3bdf6cfa3f9f",
+      "files": {
+        "bank23.bin.gz": {
+          "bytes": 646194,
+          "sha256": "8ad64288d3eec5525030b1150e44b9994b7bfb1eac1151398855d3d6aee895a9"
+        },
+        "bank23.lamps.gz": {
+          "bytes": 229902,
+          "sha256": "c2b3ad9717837f78a1af81f2efba18b78f90d51433cf73c6f338dd866c678f72"
+        }
+      },
+      "seconds": 38.13,
+      "finished_utc": "2026-12-16T03:17:12+00:00"
+    },
+    "bank24": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "eab2132818e181b9ec07b5bd28b4f85773719d3df510921200b1aa0f72d9e605",
+      "emitters": "fa601c17ad4c9872c44ed5addb23b8f5282b079e4a5a3989e034347b37e8d38b",
+      "files": {
+        "bank24.bin.gz": {
+          "bytes": 618202,
+          "sha256": "430b0c208f852f231c3a8be69a60152453b03695d7b6b04346566bc7bcc2067f"
+        },
+        "bank24.lamps.gz": {
+          "bytes": 275335,
+          "sha256": "b7a3418eb06950e6d21aecc4bb7575fecfeb3c889626d6cc87fbf7b5a2791784"
+        }
+      },
+      "seconds": 42.11,
+      "finished_utc": "2026-12-16T03:17:54+00:00"
+    },
+    "bank25": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "24df6b666575c3cc5d14202b7efd3f3627703fca63a34de3cea54e897460a998",
+      "emitters": "e97ee71dacdc0dca9b17fabdbe3f7956ab016916587f57736c63010129393be9",
+      "files": {
+        "bank25.bin.gz": {
+          "bytes": 643185,
+          "sha256": "51ccc8c82a1fb26db231db426b0580181cffadf47727496b527ace757563f2aa"
+        },
+        "bank25.lamps.gz": {
+          "bytes": 272697,
+          "sha256": "b37d6ecda9bad7aa841d139892b5ba4376c9dd69cc6d7d16796f265e7cd6e582"
+        }
+      },
+      "seconds": 34.95,
+      "finished_utc": "2026-12-15T02:40:25+00:00"
+    },
+    "bank26": {
+      "settings": {
+        "spp": 96,
+        "paths": 24,
+        "bounces": 6,
+        "lamp_samples": 8
+      },
+      "kernels": {
+        "bake_street.py": "8d3401840b3fa775c78addc1011e45f9c91b8639c68fa836bb9bbd91f3e84657",
+        "bake_lamps.py": "8ae9a6e022b19e713ebb72c9a76e852e1e983c263090f124d89e6792d17d0ab5",
+        "embree4.py": "7cceb6cac2f9f91c9cc263c872e54b90c3a8c6be3a725532751822a5ecc86679"
+      },
+      "geometry": "3462602fbde5dd722da63901086fed1e032d6ba9c4cd25314c9f11e4d992d8c5",
+      "emitters": "bf5b73b2367e659403444b53861b65aee9839ffabdf227f7caa557e5af94ef86",
+      "files": {
+        "bank26.bin.gz": {
+          "bytes": 585020,
+          "sha256": "2e34b153b132478933d6a41ca3f59c040db5c53b2bb17f1cfbc137716dc0f096"
+        },
+        "bank26.lamps.gz": {
+          "bytes": 170827,
+          "sha256": "c170e464e605de883898599d5e66829be438d827581b35c1e86a796c62051986"
+        }
+      },
+      "seconds": 25.22,
+      "finished_utc": "2026-12-15T09:07:59+00:00"
+    }
+  }
+}

@@ -21,7 +21,7 @@ const travel=[
   [5.0, f=>({x:11.5+3.1*f,s:187+1.64*f,y:15.1+5.2*f,yaw:-.105-.065*f,pitch:-.116-.084*f,fov:61+5*f})]
 ];
 // Open on the water and take the viewer back to the entrance.
-const shots=[[3.5,5],[3,0],[2.5,1],[3,2],[3,3],[3.5,4],[3,6],[3.5,7],[3,8],[4,9]].map(([duration,i])=>{
+const original=[[3.5,5],[3,0],[2.5,1],[3,2],[3,3],[3.5,4],[3,6],[3.5,7],[3,8],[4,9]].map(([duration,i])=>{
   const aim=(f,route)=>{
     const p=travel[i][1](f,route);
     if(vertical){
@@ -33,12 +33,27 @@ const shots=[[3.5,5],[3,0],[2.5,1],[3,2],[3,3],[3.5,4],[3,6],[3.5,7],[3,8],[4,9]
   };
   return [duration,aim];
 });
+const approach=process.argv.includes('--approach');
+// Travel at the speed of a walker. Each cut supplies both camera and sound.
+const shots=approach?[
+  [4,(f,{track})=>({...track(-135+7.2*f),fov:57,pitch:.055})],
+  [3.5,(f,{track})=>({...track(-118+6.3*f),fov:56,pitch:.124})],
+  [4,(f,{track})=>({...track(-96+7.2*f),pitch:.07-.039*f})],
+  [3.5,(f,{track})=>({...track(-81+6.3*f),yaw:.09+.08*f})],
+  [3,(f,{track})=>({...track(-44+5.4*f),yaw:.32,pitch:.135})],
+  [3.5,(f,{track})=>({...track(67+6.3*f),pitch:.105})],
+  [3,travel[5][1]],
+  [3,(f,{track})=>({...track(149+5.4*f),yaw:.38,pitch:.058})],
+  [4,(f,{track})=>({...track(179+7.2*f),yaw:.102,pitch:.08})],
+  [3.5,travel[8][1]]
+]:original;
 (async()=>{
   const route=await import('../dayou/route.js');
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
   let child;
   try{
     const page=await browser.newPage({viewport:{width,height}});
+    await require('./offline.cjs')(page,'http://127.0.0.1:'+(Number(process.env.PORT)||7187));
     page.on('pageerror',e=>console.log('Error',e.message));
     await page.goto('http://127.0.0.1:'+(Number(process.env.PORT)||7187)+'/?test&q=high');
     await page.waitForFunction(()=>window.ready);
@@ -47,24 +62,26 @@ const shots=[[3.5,5],[3,0],[2.5,1],[3,2],[3,3],[3.5,4],[3,6],[3.5,7],[3,8],[4,9]
     if(!preview){
       const pcm=path.join(out,'sound.f32');
       // Use exactly the same source graph as the interactive sound button.
-      const sound=await page.evaluate(async duration=>{
+      const sequence=shots.map(([seconds,fn])=>Array.from({length:seconds*10},(_,i)=>fn(i/(seconds*10),route))).flat();
+      const sound=await page.evaluate(async ({duration,sequence})=>{
         const {Ambience}=await import('./dayou/sound.js');
         const env=new Ambience(),ctx=new OfflineAudioContext(2,duration*44100,44100);
-        env.build(ctx);
-        env.master.gain.setValueAtTime(0,0);env.master.gain.linearRampToValueAtTime(.57,1.2);
-        env.master.gain.setValueAtTime(.57,duration-1.35);env.master.gain.linearRampToValueAtTime(0,duration);
-        env.cave.gain.setValueAtTime(.74,0);env.cave.gain.linearRampToValueAtTime(.74,3);env.cave.gain.linearRampToValueAtTime(.06,4);env.cave.gain.linearRampToValueAtTime(.06,8);env.cave.gain.linearRampToValueAtTime(.84,12);
-        env.cave.gain.setValueAtTime(.84,21);env.cave.gain.linearRampToValueAtTime(.1,25);
-        for(let t=0;t<duration;t+=.21)env.water.setTargetAtTime(.066+.021*Math.sin(.78*t),t,.095);
-        for(let t=9;t<23;t+=1.57+Math.random()*2.51)env.pulse(640+Math.random()*520,1680,.028,.19,false,Math.random()-.5,t);
-        for(let t=6.8;t<25;t+=.47){
-          if(t>18.6&&t<19.2)continue;
-          env.pulse(t>18?460:720,0,.116,.21,true,.06,t);env.pulse(t>18?132:103,48,.031,.167,false,0,t);
+        await env.build(ctx);
+        env.master.gain.setValueAtTime(0,0);env.master.gain.linearRampToValueAtTime(.7,1.2);
+        env.master.gain.setValueAtTime(.7,duration-1.35);env.master.gain.linearRampToValueAtTime(0,duration);
+        let travelled=0;
+        for(const [i,p] of sequence.entries()){
+          const t=i/10;
+          env.region(p,t);
+          const d=i?Math.hypot(p.x-sequence[i-1].x,p.s-sequence[i-1].s):0;
+          if(d>.45){travelled=0;continue}
+          travelled+=d;
+          if(travelled>.79){env.step(p.s,d*10,t);travelled-=.79}
         }
         const mix=await ctx.startRendering();
         window.l=mix.getChannelData(0);window.r=mix.getChannelData(1);
         return mix.length;
-      },length);
+      },{duration:length,sequence});
       const fd=fs.openSync(pcm,'w');
       for(let start=0;start<sound;start+=65536){
         const values=await page.evaluate(a=>{
@@ -78,7 +95,7 @@ const shots=[[3.5,5],[3,0],[2.5,1],[3,2],[3,3],[3.5,4],[3,6],[3.5,7],[3,8],[4,9]
       }
       fs.closeSync(fd);
       child=spawn(process.env.FFMPEG||'ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-f','f32le','-ar','44100','-ac','2','-i',pcm,
-        '-vf','fade=t=in:d=0.14,fade=t=out:st='+(length-1.23)+':d=1.23','-c:v','libx264','-preset','fast','-pix_fmt','yuv420p','-crf','17','-threads','6','-c:a','aac','-b:a','160k','-movflags','+faststart',path.resolve(out,'dayou.mp4')],{stdio:['pipe','inherit','inherit'],windowsHide:true});
+        '-vf','fade=t=in:d=0.14,fade=t=out:st='+(length-1.23)+':d=1.23','-c:v','libx264','-preset','fast','-pix_fmt','yuv420p','-crf','17','-threads','6','-c:a','aac','-b:a','160k','-movflags','+faststart',path.resolve(out,approach?'youyang-approach.mp4':'dayou.mp4')],{stdio:['pipe','inherit','inherit'],windowsHide:true});
       done=once(child,'exit');
     }
     for(const [i,[len,fn]] of shots.entries()){

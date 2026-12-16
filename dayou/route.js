@@ -1,4 +1,5 @@
 import {smooth, fit, clamp, mix} from './mesh.js';
+import {townStep,bend,pavement} from '../town/plan.js';
 
 // The official length of the through-cave is 180 m. The intermediate sections
 // are estimated from the supplied photographs. Station, stream axis, half width,
@@ -28,11 +29,15 @@ export const apex=s=>axis(s)+fit(sections,s,6);
 export const steps=s=>1.21*(.5*clamp((s+18)/3.5)+.5*clamp((s+11)/3.5))*(1-smooth(-3,19,s));
 export const floor=s=>steps(s)+.87+.12*smooth(-24,-6,s)+.10*smooth(-2,8,s)+.06*Math.sin(s*.09)-.22*smooth(165,199,s);
 export const bridge=(s,side=-1)=>side<0 ? s>=128&&s<=176 : s>=32&&s<=124;
-export const routeStart=-41.2,routeEnd=213;
+export const routeStart=-138,routeEnd=213;
+export const gateX=-10,gateS=-94,plazaLevel=.9;
+export const ground=(s,x,past=false)=>s< -138&&x!=null?pavement(x-bend(s),s,past):mix(floor(s),plazaLevel,1-smooth(-91,-88,s)+smooth(-46,-44,s)*smooth(-38,-40,s));
 export const pathX=s=>bank(s)-apron(s)-1.9+2.87*smooth(117,124.8,s)*(1-smooth(124.8,129.9,s))+.4*smooth(126,142,s)*(1-smooth(170,180,s));
 // Named compositions also serve as the stops in the route navigator.
 export const shots=[
-  {name:'桃源洞口',s:-41.2,x:-2.76,y:2.55,yaw:.069,pitch:.14,fov:62},
+  {...track(routeStart),name:'桃花源广场'},
+  {...track(-79),name:'桃林溪岸',yaw:-.042},
+  {...track(-41.2),name:'桃源洞口'},
   {name:'问津亭',s:4,x:bank(4)-1.52,y:floor(4)+1.51,yaw:-.12,pitch:.09,fov:66},
   {...track(72.9),name:'大酉洞天'},
   {name:'太古藏书',s:99,x:bank(99)-.42,y:1.98,yaw:-.041,pitch:.076,fov:54},
@@ -42,16 +47,61 @@ export const shots=[
   {name:'俯瞰美池',s:187,x:12.8,y:19.8,yaw:-.135,pitch:-.168,fov:69,overlook:true}
 ];
 export function track(s) {
+  if(s< -41.2){
+    const x=mix(gateX,pathX(s),smooth(-92,-84,s));
+    return {x,s,y:ground(s)+1.56-.06*smooth(-47,-41.2,s),yaw:fit([[-138,0],[-101,0],[-92,.015],[-76,.12],[-57,.18],[-41.2,.3338]],s),
+      pitch:fit([[-138,.058],[-112,.12],[-99,.16],[-92,.065],[-81,.04],[-59,.058],[-41.2,.115]],s),fov:62-smooth(-47,-41.2,s)};
+  }
   const x=pathX(s), sight=pathX(s+9), center=axis(s+21);
   const towards=mix((sight-x)/9,(center-x)/21,.68);
   const yaw=fit([[-40,.26],[-27,.23],[-15,.17],[0,.08],[19,.04],[48,.17],[65,-.03],[87,.04],[97,-.08],[111,-.035],[117,.04],[125,-.103],[135,.14],[147,.29],[163,.16],[177,.09],[190,.12],[203,.42],[213,.58]],s);
   const pitch=fit([[-40,.115],[-18,.15],[-10,.084],[-6,.14],[4,.008],[26,.13],[48,.03],[71,.04],[85,.09],[102,.14],[118,.03],[128,.05],[140,-.025],[162,.045],[181,.14],[196,.03],[213,.105]],s);
   const low=smooth(92,99,s)*(1-smooth(99,106,s)),deck=smooth(116,125,s)*(1-smooth(126,134,s));
-  return {x:x+1.31*low,s,y:floor(s)+1.5-low*.49-deck*.31,yaw:mix(yaw,Math.atan(towards),.24*(1-deck)),pitch,fov:61-5*low-8*deck};
+  return {x:x+1.31*low,s,y:ground(s)+1.5-low*.49-deck*.31,yaw:mix(yaw,Math.atan(towards),.24*(1-deck)),pitch,fov:61-5*low-8*deck};
 }
-export function confine(x,s) {
-  s=clamp(s,routeStart,routeEnd);
-  if(s<=-39.35)return [clamp(x,bank(s)-3.55,0),s];
-  const w=bridge(s)?2.73:3.55;
-  return [clamp(x,bank(s)-w-apron(s),bank(s)-.31),s];
+// Walkable cross-sections. The square opens out behind the gate and the
+// forecourt is a real stopping place, not a scripted sideways camera move.
+export function limits(s) {
+  if(s< -97)return [gateX-16,gateX+16];
+  if(s< -90)return [gateX-2.8,gateX+2.8];
+  if(s>=-44.9&&s<=-39.56)return [bank(s)-3.46,5];
+  const w=3.46-1.08*smooth(125,128,s)*smooth(179,176,s);
+  return [bank(s)-w-apron(s),bank(s)-.42];
+}
+export const lampRows=Array.from({length:5},(_,i)=>-102-i*9.5);
+function avoidPosts(x,s){
+  if(s> -101||Math.abs(Math.abs(x-gateX)-10.71)>.49)return [x,s];
+  const px=gateX+Math.sign(x-gateX)*10.71;
+  for(const z of lampRows){
+    const d=Math.hypot(x-px,s-z);
+    if(d>0&&d<.48)return [px+(x-px)*.48/d,z+(s-z)*.48/d];
+  }
+  return [x,s];
+}
+export function moveOnPath(x,s,dx,ds,old=false) {
+  // Resolve small segments against the tangent of each bank. A sharp
+  // narrowing stops forward movement instead of teleporting across a ledge.
+  const count=Math.max(1,Math.ceil(Math.hypot(dx,ds)/.045));
+  dx/=count;ds/=count;
+  for(let i=0;i<count;i++){
+    if(s<routeStart||s+ds<routeStart){
+      [x,s]=avoidPosts(...townStep(x,s,dx,ds,old));
+      continue;
+    }
+    const [a,b]=limits(s);
+    let next=clamp(s+ds,routeStart,routeEnd),[lo,hi]=limits(next);
+    if(x+dx<lo||x+dx>hi){
+      const left=x+dx<lo,edge=left?lo:hi,old=left?a:b;
+      if(Math.abs(edge-old)>.15){
+        if(x<lo||x>hi){next=s;lo=a;hi=b}
+      }else if(next!==s){
+        const slope=(edge-old)/(next-s);
+        const projected=(ds+slope*(x+dx-old))/(1+slope*slope);
+        next=clamp(s+projected,Math.min(s,next),Math.max(s,next));
+        [lo,hi]=limits(next);
+      }
+    }
+    [x,s]=avoidPosts(clamp(x+dx,lo,hi),next);
+  }
+  return [x,s];
 }

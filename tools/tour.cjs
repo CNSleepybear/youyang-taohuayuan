@@ -13,6 +13,7 @@ const url='http://127.0.0.1:'+(Number(process.env.PORT)||7187)+'/';
     let errors=[];
     const page=await browser.newPage({viewport,isMobile:mobile,deviceScaleFactor:mobile?2:1,hasTouch:mobile});
     page.on('console',m=>{if(m.type()!=='debug')console.log(m.text().slice(0,400));if(m.type()==='error')errors.push(m.text())});
+    await require('./offline.cjs')(page,url);
     page.on('pageerror',e=>{errors.push(e.stack);console.error(e.stack)});
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
     const wait=ms=>page.waitForTimeout(ms);
@@ -41,27 +42,40 @@ const url='http://127.0.0.1:'+(Number(process.env.PORT)||7187)+'/';
     await click('settings');
     await screenshot('panel');
     await click('gi');await click('air');await click('reset');await click('dismiss');
+    const count=await page.locator('#places button').count();
     if(!mobile){
-      await page.keyboard.press('8');await wait(950);
-      assert.equal(await page.locator('#current').innerText(),'08');
+      await page.keyboard.press('0');await wait(950);
+      assert.equal(await page.locator('#current').innerText(),String(count));
       await click('explore');await page.keyboard.press('w',{delay:145});await wait(1000);
-      assert.equal(await page.locator('#current').innerText(),'07');
+      assert.equal(await page.locator('#current').innerText(),String(count-1));
       await click('home');await wait(870);
     }
-    await click('next');await wait(950);
-    assert.equal(await page.locator('#current').innerText(),'04');
-    await click('station');await page.locator('#stops button').nth(4).click();await wait(1000);
-    await click('explore');assert.equal(await mode(),'free');
+    assert.equal(await page.locator('#spot').textContent(),'河街');
+    for(const place of ['碧津桥','渝都百货','碧津广场']){
+      await click('next');
+      await page.waitForFunction(name=>document.getElementById('spot').textContent===name&&
+        !document.getElementById('fade').classList.contains('dark'),place,{timeout:7000});
+    }
+    await click('station');
+    const places=page.locator('#places button');
+    const {landmarks}=await import('../town/plan.js');
+    const {shots}=await import('../dayou/route.js');
+    assert.equal(await places.count(),landmarks.length+shots.length);
+    assert(landmarks.length>=47);
+    await screenshot('guide');
+    await places.filter({hasText:'桃花溪'}).click();await wait(1000);
+    assert.equal(await mode(),'free');
     if(mobile){
       await screenshot('stick');
       assert(await page.isVisible('#joystick'));
       const box=await page.locator('#joystick').boundingBox();
-      await page.mouse.move(box.x+54,box.y+8);await page.mouse.down();await wait(650);await page.mouse.up();
+      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+      await page.mouse.move(box.x+box.width/2,box.y+8);await wait(650);await page.mouse.up();
     }else{
       await page.keyboard.down('w');await wait(680);await page.keyboard.up('w');
     }
-    console.log('moved',await page.inputValue('#seek'));assert(Number(await page.inputValue('#seek'))>126);
-    await click('flash');await click('sound');await wait(270);
+    console.log('moved',await page.inputValue('#seek'));assert(Number(await page.inputValue('#seek'))>125);
+    await click('flash');await page.waitForSelector('#sound[aria-pressed="true"]');
     assert.equal(await page.getAttribute('#sound','aria-pressed'),'true');
     await screenshot('walk');
     await click('sound');await click('flash');

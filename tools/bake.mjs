@@ -36,7 +36,8 @@ function add(o) {
   }
 }
 const yard=new Yard({add},new Proxy({},{get:()=>({})}));
-buildCave(yard,fs.readFileSync('dayou/maps/relief.bin'));banks(yard);structures(yard);plant(yard);
+const ledges=buildCave(yard,fs.readFileSync('dayou/maps/relief.bin'));
+banks(yard);structures(yard);plant(yard,ledges);
 console.log('Triangle samples',tris);
 const names=Array.from(labels.keys());
 function audit(){

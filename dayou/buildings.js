@@ -112,7 +112,7 @@ function canopy(yard,x,y,s,n,r,rise,start=PI/4){
   post(w,[x,y+rise-.26,s],.53,.21,charcoal);
   w.pole([x,y+rise+.17,s],[x,y+rise+.7,s],.16,.012,charcoal,12);
 }
-function pavilion(yard,x,s,y,n,r,double=false) {
+export function pavilion(yard,x,s,y,n,r,double=false) {
   const w=yard.get('timber',s);
   const corner=i=>[x+r*cos(PI/4+i*TAU/n),y,s+r*sin(PI/4+i*TAU/n)];
   for(let i=0;i<n;i++) {
@@ -252,7 +252,12 @@ export function structures(yard) {
   boat(yard,10.5,230,.16,.94);
   // Stone forecourt and rail posts at the outer pond, continuing onto the path.
   const plaza=yard.get('paving',-41),w=yard.get('wall',-41);
-  plaza.quad([-33,.9,-56],[23,.9,-56],[23,.9,-39],[-33,.9,-39],white,19,6);
+  plaza.quad([-33,.9,-45.5],[23,.9,-45.5],[23,.9,-39],[-33,.9,-39],white,19,2.22);
+  w.quad([-33,-1,-45.5],[23,-1,-45.5],[23,.9,-45.5],[-33,.9,-45.5],tone(.68),19,.6);
+  for(const s of [-45.38,-39.13]){
+    for(let i=-12;i<10;i+=2)railing(yard.get('timber',s),[i,.9,s],[i+2,.9,s],brown,false,.73);
+  }
+  pavilion(yard,7.9,-42.23,.91,6,2.3);
   w.quad([-33,-1,-39],[23,-1,-39],[23,.9,-39],[-33,.9,-39],tone(.8),19,.6);
   for(const side of [-1,1])
     for(let s=-18;s<-2;s+=2){

@@ -46,7 +46,17 @@ nav{position:absolute;right:var(--x);bottom:max(10.6vh,52px);gap:13px;height:3.2
 #station i{width:39px;height:1px;background:#ede9db84}
 #spot{font:17px var(--serif);letter-spacing:.2em;margin-right:12px}
 #stops,#panel{pointer-events:auto;position:absolute;background:#0a1417de;border:1px solid #ece4c837;backdrop-filter:blur(21px);border-radius:15px;box-shadow:0 24px 85px #0004}
-#stops{right:0;bottom:calc(100% + 13px);padding:9px;min-width:215px}
+#stops{right:0;bottom:calc(100% + 13px);padding:9px;min-width:215px;max-height:69vh;overflow-y:auto;scrollbar-width:thin}
+#caveStart{margin:12px 0 0 .6em;padding:9px 0;color:var(--ivory);gap:9px;letter-spacing:.1em;font-size:14px}
+#caveStart:hover{color:var(--gold)}
+@media(max-width:680px) and (orientation:landscape){
+  #hud #spot,#hud #state{display:none}
+  #hud #heading .actions{gap:12px;margin-left:0}
+  #hud #start{padding:0 14px;gap:7px}
+  #hud #joystick{bottom:20vh}
+}
+@media(max-height:540px){#caveStart{margin-top:3px;padding:6px 0}}
+@media(max-width:370px){#heading .actions{gap:12px}#start{padding:0 15px;gap:5px}}
 #stops button{padding:13px 25px 13px 16px;justify-content:flex-start;letter-spacing:.16em;border-radius:8px;width:100%}
 #stops button small{margin-right:1.6em;font:13px Georgia,serif;color:var(--muted)}
 #stops button:hover,#stops button.active{background:#ebe6d319;color:#ffe2a1}
@@ -71,13 +81,14 @@ input[type=checkbox]:checked:after{transform:translateX(16px);background:var(--i
 #notice.show{opacity:1;transform:translate(-50%,0)}
 #loader .watch{color:var(--ivory);font:15px var(--serif);letter-spacing:.16em;text-decoration:none;padding:10px 15px;border-bottom:1px solid #ebdebb5c}
 #loader .watch:hover,#loader .watch span{color:var(--gold)}
-#loader{background:linear-gradient(#04121ab8,#061216b8),url('../cover.jpg') 60% center/cover,#071218;display:grid;align-content:center;justify-items:center;gap:22px;transition:opacity .85s ease}
+#loader{background:linear-gradient(#04121a73,#061216b0),url('../bijin-1215.webp') center center/cover,#071218;display:grid;align-content:center;justify-items:center;gap:22px;transition:opacity .85s ease}
 #loader svg{color:var(--gold);width:62px;height:44px}
 .title{font-size:70px}
 #line{height:1px;width:220px;margin-top:16px;background:#f5efdd2b}
 #line i{display:block;width:2%;height:100%;background:var(--gold);transition:width .4s}
 #message{color:#e6e1d7;font-size:14px;letter-spacing:.25em;max-width:82vw;text-align:center;line-height:1.6}
 #travel{position:absolute;left:var(--x);bottom:var(--y);gap:16px;font:15px var(--serif);letter-spacing:.12em}
+#state{white-space:nowrap;flex:none}
 #seek{appearance:none;width:clamp(85px,15vw,310px);height:2px;margin:0;background:linear-gradient(to right,var(--ivory) var(--progress),#efead947 var(--progress));border-radius:5px;touch-action:none}
 #seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--ivory);box-shadow:0 0 6px #0008}
 #speed{min-width:32px;font:15px Georgia,serif;height:32px}
@@ -86,7 +97,7 @@ body:not([data-mode=cover]) :is(#heading,.place){display:none}
 body:not([data-mode=cover]) nav{bottom:var(--y)}
 body:not([data-mode=cover]) #shade{background:linear-gradient(to top,#08121982,transparent 16%,transparent 85%,#08121952)}
 body:not([data-mode=cover]) #hud{transition:opacity .45s}
-.quiet #hud,.quiet #shade{opacity:0}
+.quiet #hud,.quiet #shade,.quiet #notice.show{opacity:0}
 .quiet #hud :is(button,input),.quiet #stops{pointer-events:none}
 .quiet #world{cursor:none}
 #joystick{position:absolute;left:29px;bottom:118px;width:109px;height:109px;border-radius:50%;border:1px solid #fff6;background:#0b1a1f44;pointer-events:auto;touch-action:none}
@@ -112,7 +123,7 @@ body:not([data-mode=cover]) #hud{transition:opacity .45s}
  nav{bottom:calc(5vh + env(safe-area-inset-bottom));left:7vw;right:7vw;border-top:1px solid #ffffff42;padding-top:20px;height:67px}
  #station{margin-right:auto}
  #travel{bottom:calc(12vh + env(safe-area-inset-bottom));left:7vw;right:7vw}
- #travel #seek{flex:1}
+ #travel #seek{flex:1;min-width:0}
  #joystick{bottom:24vh;width:101px;height:101px}#joystick div{margin:28px}
  #notice{bottom:42%}
  #panel{top:calc(4vh + 53px)}

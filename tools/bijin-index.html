@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; media-src file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>碧津桥畔 · 酉阳老城本机漫游</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--paper:#f4f0df;--faint:#b4c4bb;--gold:#f2cf91;--border:#38514a;--title:"Songti SC",SimSun,serif;background:#0c1d1b;color:var(--paper);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0 auto;padding:0 clamp(18px,4vw,74px);max-width:1940px}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{background:transparent;border:0;color:inherit;font:inherit}button{padding:0}a:hover,button:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--title)}img{display:block;width:100%;object-fit:cover}
+header,footer,.bar,.action,.movie,.poster,.case,.tag,dialog div{display:flex;align-items:center}
+header,footer,.bar,dialog div{justify-content:space-between}
+header{min-height:79px;border-bottom:1px solid var(--border);margin-bottom:26px}header b{font:600 26px var(--title);letter-spacing:.16em}header a{font-size:14px;color:var(--faint)}
+.tag{gap:14px}.tag svg{width:53px;stroke:var(--gold);stroke-width:1.6;fill:none;stroke-linejoin:round}.tag span{border-left:1px solid var(--border);padding-left:15px;color:var(--faint);font-size:14px}
+.intro{display:grid;grid-template-columns:32% 1fr;align-items:center;background:#122a25}.intro aside{position:relative;padding:clamp(21px,3.1vw,56px) 0 clamp(21px,3.1vw,56px) clamp(16px,2.65vw,55px);z-index:1;pointer-events:none}
+.intro a{pointer-events:auto}.intro figure{position:relative;height:100%;min-height:clamp(349px,34.55vw,638px)}
+.intro figure img{position:absolute;height:100%;object-position:50% 45%}.intro figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#122a25,transparent 27%)}
+small,time,.time{color:var(--gold);font-size:14px;letter-spacing:.11em}
+h1{font-size:clamp(42px,4.82vw,98px);letter-spacing:.1em;line-height:1.33;margin:15px 0 18px;white-space:nowrap}
+p{color:var(--faint);line-height:1.93}.intro p{font-size:clamp(14px,1.2vw,21px);max-width:21em;letter-spacing:.035em}
+.action{gap:11px;flex-wrap:wrap;margin-top:clamp(22px,2.9vw,53px)}.action a,.film a{display:inline-flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap;border:1px solid #97a9997c;border-radius:3px;padding:12px 19px;font-size:15px}
+.action .go{background:var(--gold);border-color:var(--gold);color:#132720;font-weight:600}.action .go:hover{background:var(--paper)}
+.hint{margin-top:13px;font-size:13px;color:var(--faint)}
+.bar{margin:39px 0 16px;gap:12px}.bar span{color:var(--faint);font-size:14px}.bar a{margin-left:18px;color:var(--gold)}
+h2{font-size:clamp(22px,1.9vw,34px);letter-spacing:.11em}h2 i{color:var(--gold);font:italic .77em Georgia;letter-spacing:0;margin-right:14px}
+.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,20px)}
+.stations a{display:block}.stations img{aspect-ratio:16/9;border-radius:2px}.stations strong{display:block;font-size:clamp(14px,1.08vw,20px);letter-spacing:.06em;font-weight:500;margin-top:11px}
+.stations .time{font:italic 16px Georgia;margin-right:10px}.stations a:hover img,.case:hover img{outline:1px solid var(--gold);outline-offset:2px}
+.section{margin-top:35px;padding-top:28px;border-top:1px solid var(--border)}
+.section .bar{margin-top:0}
+#nanmen{display:grid;grid-template-columns:minmax(0,43%) 1fr;gap:clamp(20px,4vw,72px);align-items:center}
+#nanmen img{aspect-ratio:16/9;border-radius:2px}
+#nanmen h2{margin:8px 0 15px}
+#nanmen p{font-size:15px;max-width:32em}
+#nanmen nav{display:flex;flex-wrap:wrap;gap:7px 22px;margin-top:18px;color:var(--gold);font-size:15px}
+#nanmen nav a{padding:5px 0}
+#nanmen nav a:hover{color:var(--paper)}
+@media(max-width:750px){#nanmen{grid-template-columns:minmax(0,1fr);gap:14px}#nanmen h2{margin:5px 0 6px}#nanmen nav{gap:4px 15px;margin-top:10px;font-size:14px}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 4vw}
+.case{gap:21px;position:relative}.case img{aspect-ratio:16/10;width:39%;border-radius:2px}
+.case small{font-size:13px}.case h3{font-size:clamp(18px,1.55vw,26px);margin:5px 0 9px;letter-spacing:.05em}
+.case p{line-height:1.67;font-size:15px}.blind{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 27px;background:#19332c;margin:26px 0;color:var(--gold)}
+.blind p,.blind b{font-size:15px}.blind b{white-space:nowrap}
+#overpasses{margin-top:23px;border-block:1px solid var(--border)}
+#overpasses summary{padding:14px 0;cursor:pointer;font-size:16px;color:var(--gold)}
+#overpasses summary:hover,#overpasses[open] summary{color:var(--paper)}
+#overpasses summary span{display:inline-block;margin-left:16px;font-size:13px;color:var(--faint)}
+#overpasses p{font-size:14px;line-height:1.62;margin:0 0 17px}
+#bridges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding-bottom:26px}
+#bridges .deck{display:block;font-family:var(--title);line-height:1.5}
+#bridges img{aspect-ratio:16/9;margin-bottom:10px}
+#bridges article div{display:grid;grid-template-columns:1fr 1fr;margin-top:7px;gap:1px;background:var(--border)}
+#bridges article div a{display:block;background:#112724;text-align:center;padding:9px 3px;font-size:14px;color:var(--faint)}
+#bridges article div a:hover{background:#203834;color:var(--gold)}
+@media(max-width:965px){#bridges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#bridges{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}#bridges .deck{font-size:14px}#overpasses summary span{margin-left:8px}}
+@media(max-width:360px){#bridges{grid-template-columns:1fr}#overpasses summary span{margin-left:18px}}
+.movie{border-bottom:1px solid var(--border);padding:15px 0;gap:25px}.movie b{font:500 clamp(17px,1.28vw,22px) var(--title);flex:1}
+.movie span{color:var(--faint);font-size:14px}.movie .time{font:italic 21px Georgia;color:var(--gold);min-width:60px}
+.movie a{border:0;padding:5px 0;color:var(--gold)}.movie a:hover{text-decoration:underline}
+.materials{display:flex;gap:8px 30px;flex-wrap:wrap}.materials a{border-bottom:1px solid var(--border);padding:8px 0}
+footer{margin-top:42px;border-top:1px solid var(--border);font-size:13px;gap:13px;padding:20px 0 34px;flex-wrap:wrap;color:var(--faint)}
+footer a{color:var(--gold)}#port{width:72px;padding-left:8px;border:1px solid var(--border)}
+dialog{margin:auto;border:1px solid var(--border);color:var(--paper);background:#071410;padding:0;width:max-content;max-width:96vw;max-height:98svh}
+dialog::backdrop{background:#040e0ded}dialog video{display:block;background:#000;max-width:95vw;max-height:83svh;width:auto;height:auto}
+dialog div{gap:18px;padding:8px 14px}#close{color:var(--gold);font-size:15px;padding:7px 0}
+@media(max-width:1110px){.intro{grid-template-columns:36% 1fr}.action{gap:8px}.action a{padding:11px;font-size:14px}.case{gap:14px}.case p{font-size:13px}.stations .time{margin-right:6px}.stations strong{letter-spacing:0}}
+@media(max-width:920px){.stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.intro{grid-template-columns:41% 1fr}.grid{gap:19px}.case{display:block}.case img{width:100%;margin-bottom:11px;aspect-ratio:16/8.7}.movie{gap:14px}.movie .time{min-width:51px}.blind{padding:16px}.tag span{display:none}header b{font-size:22px}header{margin-bottom:16px;min-height:65px}.bar span{font-size:13px}.case h3{margin:2px 0 7px}}
+@media(max-width:690px){body{padding:0 16px}.intro{display:flex;flex-direction:column-reverse;align-items:stretch}.intro aside{padding:2px 18px 19px;margin-top:-23px}.intro figure{aspect-ratio:16/9;min-height:0}.intro figure:after{background:linear-gradient(0deg,#122a25 1%,transparent 49%)}.intro p{max-width:none}h1{margin:6px 0 7px;font-size:38px}.action{margin-top:16px}.hint{margin-top:10px;font-size:12px}.action a{flex:1;gap:5px}.tag svg{width:40px}.tag{gap:10px}header b{font-size:20px}header a{font-size:13px}
+  .bar{margin:24px 0 12px;flex-wrap:wrap;gap:3px 10px}.bar span{display:flex;gap:5px 11px;flex-wrap:wrap;line-height:1.6}.bar a{margin:0}.section{margin-top:23px;padding-top:20px}
+  .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.stations strong{margin-top:5px}
+  .grid{grid-template-columns:1fr}.case{display:flex}.case img{width:37%;aspect-ratio:1.08;margin:0}.case p{line-height:1.6}.case h3{font-size:18px}.case small{font-size:12px}
+  .blind{margin-top:20px;display:block}.blind p{font-size:13px;margin-top:4px}.movie{display:grid;grid-template-columns:auto 1fr auto;gap:3px 10px;padding:11px 0}.movie .time{font-size:18px;min-width:46px}
+  .movie span:nth-child(3){grid-row:2;grid-column:2/4;font-size:13px}.movie a{grid-row:1;grid-column:3;font-size:14px}.movie b{font-size:16px}.materials{gap:4px 18px;font-size:14px}footer{margin-top:25px}}
+@media(max-width:390px){.action a{padding-inline:8px;font-size:13px}.case img{width:33%;aspect-ratio:.88}.case{gap:10px}.tag svg{width:32px}.tag b{letter-spacing:.09em}.movie{gap:3px 7px}}
+#nanmen .action{margin-top:17px}
+#postal{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:25px}
+#postal strong{font-size:clamp(14px,.99vw,18px)}
+.stations .watch{display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid var(--border);color:var(--gold);line-height:1.85;background:#112b25}
+.stations .watch:hover{border-color:var(--gold)}
+#quay .bar{margin-bottom:10px}
+#quay p{font-size:15px;line-height:1.7;margin:0 0 17px}
+.watch b{font-size:clamp(14px,1.06vw,19px);font-weight:500}.watch small{font-size:13px;color:var(--faint)}
+@media(max-width:1165px){#postal{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}}
+@media(max-width:655px){#postal{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:15px}}
+dialog video{margin:auto;max-height:calc(97svh - 57px)}
+dialog.browse video{max-height:calc(97svh - 122px)}
+#chapters:not([hidden]){display:flex;gap:6px;padding:6px;overflow-x:auto;max-width:95vw;scrollbar-width:thin}
+#chapters button{flex:1;min-width:max-content;white-space:nowrap;padding:7px 12px;color:var(--faint);background:#132821;font-size:14px}
+#chapters button:hover{color:var(--paper)}
+#chapters button[aria-current]{color:var(--gold);background:#243c31;box-shadow:inset 0 -2px var(--gold)}
+#chapters small{margin-right:8px;font:italic 14px Georgia}
+@media(max-width:440px),(max-height:475px){
+  dialog div{padding:3px 10px;gap:6px;font-size:14px}
+  dialog video{max-height:calc(97svh - 48px)}dialog.browse video{max-height:calc(97svh - 107px)}
+}
+</style>
+<header>
+  <div class="tag"><svg viewBox="0 0 58 34" aria-hidden="true"><path d="M1 28 16 8l12 17m-6-9L33 3l22 25M3 32h52M30 26l8-11 7 9"/></svg>
+    <b>酉阳老城</b><span>本机漫游　/　2026.12.15</span></div>
+  <a href="#lab">街景校对　↓</a>
+</header>
+<main>
+  <section class="intro">
+    <aside>
+      <small>重庆　·　酉阳</small>
+      <h1>碧津桥畔</h1>
+      <p>从广场内街出发，经过桥廊和东桥头。走到河街，再回头看两层挑檐映在水里。</p>
+      <div class="action"><a data-query="?walk=bijin" class="go">开始漫步　→</a><a href="@@wide@@" data-film="碧津桥畔 · 横屏短片">▶　看 36 秒短片</a></div>
+      <div class="hint">漫游约 2 分半，需先启动本机服务。短片可直接观看。</div>
+    </aside>
+    <figure><img src="@@cover@@" alt="蓝调夜色里，碧津桥楼的暖灯倒映在河中"></figure>
+  </section>
+  <div class="bar"><h2><i>01</i>六站漫步</h2><span>选一站停下看，按空格继续。<a data-query="?walk=bijin&amp;quiet=1">隐藏界面出发 ↗</a></span></div>
+  <section class="stations" id="route">@@stops@@</section>
+  <section class="section" id="quay">
+    <div class="bar"><h2><i>02</i>天桥望河</h2><span><a data-query="?walk=quay">走五站 ↗</a><a data-query="?walk=quay&amp;quiet=1">隐藏界面出发 ↗</a></span></div>
+    <p>从碧津广场天桥西南口上楼，在桥上看碧津桥。下楼穿过树荫，沿河回望广场。全程约 139 米，约 2 分 20 秒。天桥位置、车位和绿化按照片推演。</p>
+    <nav class="stations" id="westbank" aria-label="天桥望河五站直达与离线播放">@@quay@@
+      <a class="watch" href="@@five@@" data-film="天桥望河五站 · 轻量版" data-stations="quay"><b>▶　离线看全程</b><small>@@fivetime@@　·　可选站</small></a>
+    </nav>
+  </section>
+  <details id="overpasses">
+    <summary>从天桥看老城 <span>5 座天桥　·　20 个楼梯口</span></summary>
+    <p>点照片上桥，或选楼梯口从地面出发。按 W 或向前推摇杆上楼，左右翻页换桥，空格接回导览。方位按模型标注。</p>
+    <div id="bridges">@@bridges@@</div>
+  </details>
+  <section class="section" id="lab">
+    <div class="bar"><h2><i>03</i>街景校对</h2><span><a data-query="?photo=1983">旧照机位 ↗</a><a data-query="?photo=winter">沿河雪景 ↗</a><a data-query="?house=H04&amp;side=lane">河街逐栋 ↗</a></span></div>
+    <div class="grid">@@cases@@</div>
+    <a class="blind" href="@@blind@@"><b>无提示辨认　→</b><p>请把这份独立页面单独交给熟悉老城的人。六张图随机出现，全部答完再看地点。</p></a>
+    <a class="blind" href="../tools/youyang-study/酉阳老城-碧津实景对位-1215.html"><b>实景对位手册　→</b><p>将六张实拍和七个实机视角叠看，逐点检查桥区、古城南门和雅浦泉。仅在原研究目录中可用。</p></a>
+  </section>
+  <section class="section" id="nanmen">
+    <a href="@@gate@@"><img src="@@portal@@" alt="蓝调时分的酉州古城南门，打开同机位对照"></a>
+    <div>
+      <small>04　/　南门七站</small>
+      <h2>从邮政桥走到桃花源广场</h2>
+      <p>从邮政桥过街，穿过南门券洞，在油茶摊旁回望三座门楼。全程约 177 米。门内街铺、夜灯和山林为艺术推演。</p>
+      <div class="action"><a class="go" data-query="?walk=nanmen">走七站　→</a><a data-query="?walk=nanmen&amp;quiet=1">隐藏界面出发 ↗</a></div>
+      <nav aria-label="古城南门"><a href="@@gate@@">16 组前后对照 ↗</a><a href="@@portalcycles@@">实机与 Cycles ↗</a><a data-query="?photo=gate">城外看门 ↗</a><a data-query="?photo=gate-back&amp;weather=blue">夜间回望 ↗</a></nav>
+    </div>
+  </section>
+  <nav class="stations" id="postal" aria-label="南门七站直达与离线播放">@@postal@@
+    <a class="watch" href="@@seven@@" data-film="南门七站 · 轻量版" data-stations="nanmen"><b>▶　离线看全程</b><small>@@seventime@@　·　可选站</small></a>
+  </nav>
+  <section class="section film">
+    <div class="bar"><h2><i>05</i>看一段街景</h2><span>实机录制　·　长片可逐站跳转</span></div>
+    @@films@@
+  </section>
+  <section class="section">
+    <div class="bar"><h2><i>06</i>本机文件</h2><span>视频、图片和压缩包都保存在当前目录。</span></div>
+    <div class="materials">
+      <a href="@@zip@@">独立漫游包 · @@size@@ MiB ↗</a>
+      <a href="@@print@@">六站实机长图 ↗</a><a href="@@cover@@">无字封面 ↗</a>
+      <a href="碧津-Cycles-1215/">碧津 · 20 张 Cycles 原图 ↗</a><a href="南门-Cycles-1215/">南门 · 16 张 Cycles 原图 ↗</a>
+      <a href="../酉阳老城-碧津桥与河街-1215.blend">碧津 Blender 工程 ↗</a><a href="../酉阳老城-古城南门-1215.blend">南门 Blender 工程 ↗</a>
+      <a href="../youyang-taohuayuan/town/BIJIN.md">校对记录 ↗</a>
+    </div>
+  </section>
+</main>
+<footer><span>街景为艺术化复原，1983 年仅覆盖桥头局部。楼栋与道路未经逐一实测。</span>
+  <span>启动「启动桃花源.cmd」后使用　<label>端口 <input id="port" type="number" min="1" max="65535" value="7197"></label>　<a data-query="">打开首页 ↗</a></span>
+</footer>
+<dialog id="player" aria-labelledby="playing"><div><span id="playing"></span><button id="close">关闭 ×</button></div><video controls playsinline preload="none"></video><nav id="chapters" hidden aria-label="按站点跳转"></nav></dialog>
+<script>
+const port=document.getElementById('port'),player=document.getElementById('player'),video=player.querySelector('video');
+const chapters=document.getElementById('chapters'),stations=@@chapters@@;
+let markers=[],selected=-1;
+function highlight(){
+  let i=markers.length-1;
+  while(i>=0&&video.currentTime+.004<markers[i][1])i--;
+  if(i===selected)return;
+  selected=i;
+  [...chapters.children].forEach((b,j)=>{
+    if(i!==j){b.removeAttribute('aria-current');return}
+    b.setAttribute('aria-current','step');
+    const nav=chapters.getBoundingClientRect(),box=b.getBoundingClientRect();
+    if(box.left<nav.left||box.right>nav.right)chapters.scrollLeft+=box.left+box.width/2-nav.left-nav.width/2;
+  });
+}
+video.ontimeupdate=video.onseeked=highlight;
+function link(){
+  const n=port.valueAsNumber;
+  for(const a of document.querySelectorAll('[data-query]')){
+    if(!Number.isInteger(n)||n<1||n>65535){a.removeAttribute('href');continue}
+    a.href='http://127.0.0.1:'+n+'/'+a.dataset.query;a.target='_blank';a.rel='noreferrer noopener';
+  }
+}
+port.oninput=link;link();
+for(const a of document.querySelectorAll('[data-film]'))a.onclick=e=>{
+  if(!player.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();video.src=a.href;document.getElementById('playing').textContent=a.dataset.film;
+  markers=stations[a.dataset.stations]||[];selected=-1;
+  chapters.replaceChildren();chapters.hidden=!markers.length;
+  player.classList.toggle('browse',markers.length>0);
+  for(const [i,[name,seconds]] of markers.entries()){
+    const b=document.createElement('button'),n=document.createElement('small');
+    n.textContent=String(i+1).padStart(2,'0');
+    b.append(n,name);
+    b.onclick=()=>{video.currentTime=seconds;highlight()};
+    chapters.append(b);
+  }
+  player.showModal();chapters.scrollLeft=0;highlight();video.play().catch(()=>{});
+};
+player.onclose=()=>{markers=[];selected=-1;video.pause();video.removeAttribute('src');video.load()};
+document.getElementById('close').onclick=()=>player.close();
+</script>
+</html>

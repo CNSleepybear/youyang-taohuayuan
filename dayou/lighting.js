@@ -1,3 +1,4 @@
+import {contactGLSL} from '../town/contact.js';
 // All radiance upstream of the camera pass is linear.
 export const vertex = `
 in vec3 tint;
@@ -21,17 +22,27 @@ export const shadows=`
 uniform highp sampler2DShadow southShadow,northShadow,sunShadow;
 uniform mat4 southVP,northVP,sunVP;
 uniform vec3 southDir,northDir,sunDir;
+// Portal lights represent skylight through an opening. Limit the footprint
+// to the opening, with the same falloff for fog and illuminated surfaces.
+// Sunlight instead continues beyond the close shadow map.
+float shadowWeight(vec3 q,float outside){
+  vec2 edge=abs(q.xy-.5);
+  float side=outside>.5?smoothstep(.003,.085,.5-max(edge.x,edge.y)):
+                        1.-smoothstep(.195,.495,length(edge));
+  return side*smoothstep(0.,.032,min(q.z,1.-q.z));
+}
 float visibility(highp sampler2DShadow tex,mat4 vp,vec3 p,float outside){
   vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
   if(max(abs(q.x-.5),abs(q.y-.5))>.499 || q.z<0.||q.z>1.)return outside;
-  return texture(tex,q);
+  return mix(outside,texture(tex,q),shadowWeight(q,outside));
 }
 float pcf(highp sampler2DShadow tex,mat4 vp,vec3 p,float radius,float outside){
   vec3 q=(vp*vec4(p,1.)).xyz*.5+.5;
   if(max(abs(q.x-.5),abs(q.y-.5))>.497 || q.z<0.||q.z>1.)return outside;
   vec2 px=radius/vec2(textureSize(tex,0));
-  return .25*(texture(tex,q+vec3(px*vec2(.93,.32),0.))+texture(tex,q+vec3(px*vec2(-.32,.93),0.))+
+  float light=.25*(texture(tex,q+vec3(px*vec2(.93,.32),0.))+texture(tex,q+vec3(px*vec2(-.32,.93),0.))+
      texture(tex,q-vec3(px*vec2(.93,.32),0.))+texture(tex,q-vec3(px*vec2(-.32,.93),0.)));
+  return mix(outside,light,shadowWeight(q,outside));
 }
 `;
 export const common=`
@@ -52,8 +63,14 @@ export const surface=common+shadows+`
 in vec2 st;
 in vec3 world,N,albedo;
 uniform sampler2D diffuse,bump,extra,extraN,moss,mossN,letters,seal;
-uniform float mirror,indirect,torch;
+uniform float mirror,indirect,torch,cloudDay,blueHour;
 uniform vec3 look;
+#ifdef SQUARE
+${contactGLSL}
+uniform mat4 mirrorVP;
+uniform sampler2D reflection;
+uniform float wetPlane;
+#endif
 out vec4 result;
 vec3 perturb(vec3 n, vec3 p, vec2 uv,vec3 b,float strength){
   vec3 dx=dFdx(p),dy=dFdy(p);
@@ -80,7 +97,7 @@ vec3 lantern(vec3 p,vec3 n,vec3 v,vec3 offset,float power){
   return vec3(1.,.444,.122)*power/(1.+d2)*(a*.85+spec*.8+.125);
 }
 void main(){
-  if(mirror>.5 && world.y<-.008)discard;
+  if(mirror>.5 && world.y<(mirror>1.5?.895:-.008))discard;
   vec3 p=world;
   float s=-p.z,dist=length(cameraPosition-p),exterior=daylight(s);
   vec3 eye=(cameraPosition-p)/max(.0001,dist),ng=normalize(N);
@@ -144,6 +161,10 @@ void main(){
     #ifdef LEAF
       if(tex.a<.29) discard;
       color*=pow(tex.rgb,vec3(2.18))*vec3(.32,.398,.43);
+      if(albedo.r>2.7*albedo.g && p.z>50.){
+        float petals=smoothstep(.27,.63,tex.g+.3*(turb(p*8.)-.5));
+        color=mix(vec3(.028,.061,.025),vec3(1.,.29,.36)*(.6+tex.g),petals);
+      }
       n=normalize(vec3(ng.x*.53,.66+ng.y*.52,ng.z*.55));
       wet=.15; spec=.14;
     #else
@@ -229,6 +250,46 @@ void main(){
             lantern(p,n,eye,vec3(-5.57,2.25,-157.4),2.1);
   if(torch>.0) fire+=vec3(1.,.87,.7)*torch*sat(dot(eye,n))*smoothstep(.72,.992,dot(-eye,look))*58./(dist*dist+3.);
   vec3 c=color*(diffuseLight+fire*(.49+.51*contact))+luster*wet*spec*fres*(.37+power*.035);
+  float twilight=smoothstep(46.,98.,p.z);
+  // Both sets of paving are visible through the gate. Carry the town's
+  // weather over the square, fading it out on the approach to the cave.
+  float outside=smoothstep(71.,102.,p.z);
+  float squareDay=outside*cloudDay,squareBlue=outside*blueHour;
+  vec3 twilightTint=mix(vec3(.32,.39,.49),vec3(.294,.367,.512),squareBlue);
+  c*=mix(vec3(1.),mix(twilightTint,vec3(.984,1.,1.023),squareDay),twilight);
+  if(p.z>89.&&p.z<99.){
+    vec3 nearby=vec3(-10.+sign(p.x+10.)*2.94,5.34,94.31);
+    c+=color*lantern(p,n,eye,nearby,4.8);
+  }
+  #ifdef SQUARE
+    vec2 q=p.xz+vec2(10.,-94.);
+    c=mix(c,vec3(lum(c))*vec3(1.05,1.,.93),.63*squareDay);
+    float radius=length(q+vec2(0.,-23.));
+    float band=abs(abs(q.x)-3.76);
+    float trim=min(abs(radius-8.),abs(radius-8.7));
+    c*=1.-.68*(1.-smoothstep(.13,.16,min(trim,band)));
+    float pattern=abs(fract(atan(q.y-23.,q.x)*16.553)-.5);
+    c*=1.-.42*step(abs(radius-8.35),.33)*step(pattern,abs(radius-8.35));
+    vec3 lamp=vec3(sign(q.x)*10.71-10.,4.98,102.+9.5*clamp(floor((p.z-102.)/9.5+.5),0.,4.));
+    c+=color*lantern(p,n,eye,lamp,12.)*(1.-.83*squareDay);
+    if(wetPlane>.5){
+      vec4 reflected=mirrorVP*vec4(p,1.);
+      float moisture=turb(p*.81)+.46*turb(p*3.32)+.13*turb(p*16.);
+      float puddle=smoothstep(.61,.87,moisture)*(1.-.954*squareDay-.374*squareBlue);
+      vec2 coords=reflected.xy/reflected.w*.5+.5;
+      vec2 ripples=(n.xz*.013+.003*(turb(p*7.)-.5))*(1.5-puddle);
+      vec3 glass=texture(reflection,clamp(coords+ripples,.001,.999)).rgb;
+      float sheen=(.12+.88*pow(1.-sat(eye.y),3.))*(.1+.57*puddle);
+      c=mix(c*(1.-.43*puddle),glass,sheen*(1.-.652*squareDay));
+    }
+    c*=streetContact(p).a;
+  #endif
+  #ifdef LIT
+    c=albedo*(.43+.77*tex.r)*(.85+.15*turb(p*5.))*(1.-.56*squareDay);
+  #endif
+  #ifdef EMBLEM
+    c=tex.rgb*tex.rgb*vec3(1.26,1.04,.76);
+  #endif
   c*=mix(.47,1.,edge)*pow(occl,1.73)*mix(.78,1.,contact);
   #ifdef PLANK
     // Silvering and cool, grazing light along the open side of the gallery.

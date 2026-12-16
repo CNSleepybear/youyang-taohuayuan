@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>河街逐栋校对 · 酉阳老城</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#10211e;color:#f6f0dd;font:15px/1.58 "Microsoft YaHei",system-ui,sans-serif;--gold:#f1cd93;--edge:#40544a;--dim:#bdccc3;--green:#83d8bb}
+body{width:min(1740px,94%);margin:0 auto 2.5rem}h1,h2,p,figure{margin:0}h1,h2{font:600 26px/1.4 SimSun,serif;letter-spacing:.12em}
+header,footer,.row,.bar,nav,.tabs,.control,.tool{display:flex;align-items:center;gap:10px}header,footer,.bar,.control{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding:20px 0 17px;margin-bottom:16px;flex-wrap:wrap}header small{letter-spacing:.12em}
+button,.action,a,input,select,textarea{border:1px solid var(--edge);background:#162d27;color:inherit;border-radius:4px;font:inherit}
+button,.action,a{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+button:disabled{opacity:.46;cursor:default}button:hover:not(:disabled),a:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+strong,#count,.gold,small{color:var(--gold)}p,footer{color:var(--dim)}.primary,[aria-pressed=true],nav button[aria-current=true]{background:var(--gold);color:#152a22;border-color:var(--gold)}
+nav{gap:3px;overflow:auto;padding:5px 3px 9px;margin:0 -3px 5px}nav button{position:relative;font:17px Georgia;min-width:56px;padding:12px 0 19px;flex:var(--w) 0 0}
+nav i{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:transparent}nav i:first-of-type{margin-left:-9px}nav i:last-of-type{margin-left:9px}
+nav i[data-status=match]{background:#3da984}nav i[data-status=revise]{background:#db764e}nav i[data-status=unsure]{background:#a1abb1}
+.bar,footer,.meta,.help{font-size:13px;color:var(--dim)}.bar{letter-spacing:.09em}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,410px);gap:clamp(22px,2.4vw,49px)}
+.tabs,.row{flex-wrap:wrap}.control{margin:0 0 13px}.tabs{gap:0}.tabs button{border-radius:0}.tabs button:first-child{border-radius:4px 0 0 4px}.tabs button:last-child{border-radius:0 4px 4px 0}
+#view{aspect-ratio:16/9;position:relative;isolation:isolate;background:#0b1412;overflow:hidden;user-select:none;touch-action:pan-y pinch-zoom}
+#view img,#slide,#pick,#mask,#photoBox{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+#mask{clip-path:inset(0 0 0 var(--cut,50%));background:#0a1513}#photoBox{transform-origin:0 0}
+#photoBox img{object-fit:contain}#edge{position:absolute;inset:0 auto 0 var(--cut,50%);width:2px;background:#ffeaca;pointer-events:none}
+#edge:after{position:absolute;content:'‹  ›';white-space:pre;left:0;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#ffeaca;color:#122722;font:700 23px Georgia}
+#slide{opacity:0;pointer-events:auto;cursor:ew-resize;margin:0;appearance:none}#slide::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#view:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+#pick{cursor:crosshair;pointer-events:auto;background:transparent;border:0;border-radius:0;touch-action:manipulation}
+.dot{position:absolute;color:#132920;background:var(--gold);outline:1px solid #19342b;box-shadow:0 1px 7px #09221978;transform:translate(-50%,-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;pointer-events:none;font:700 14px Georgia}
+.tag{position:absolute;top:11px;left:12px;background:#0b1f1dcf;color:#f8f0d8;border-radius:3px;padding:4px 10px;pointer-events:none;font-size:13px}.right{left:auto;right:12px}
+#prompt{color:var(--gold);min-height:25px;margin:10px 0 9px;line-height:1.7;font-size:14px}
+.tool{margin-bottom:10px;flex-wrap:wrap;font-size:14px}.tool button{flex:1}
+[hidden]{display:none!important}
+article h2{display:flex;align-items:baseline;gap:12px;font-size:25px}article h2 b{font:italic 33px Georgia;color:var(--gold)}
+.meta{margin-top:9px;padding:11px 0;border-block:1px solid var(--edge)}#cue{margin:14px 0 16px;color:#e1dfcc;font-size:14px;line-height:1.79}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px}form label{min-width:0;color:var(--dim);font-size:13px}
+form label.full{grid-column:1/-1}form input,select,textarea{display:block;margin-top:5px;padding:8px 10px;color:#f3eedf;width:100%;font-size:15px;min-width:0}
+textarea{resize:vertical;min-height:94px}select{cursor:pointer}.next{display:flex;gap:10px;margin-top:16px}.next button{flex:1}
+footer{border-top:1px solid var(--edge);margin-top:21px;padding-top:15px;flex-wrap:wrap}#port{width:72px;padding:4px 7px}
+details summary{cursor:pointer;color:var(--gold)}details p{margin:5px 0}#notice{font-size:13px;color:var(--green)}#notice:empty{display:none}
+@media(max-width:930px){main{display:block}article{margin-top:17px}h1{font-size:22px}header{padding:13px 0 10px;margin-bottom:10px}nav button{font-size:15px}
+  .row,.tool{gap:6px}button,a,.action{font-size:13px;padding:8px 10px}#cue{margin:10px 0}.meta{margin-top:6px;padding:7px 0}}
+@media(max-width:520px){body{width:auto;margin:0 14px 20px}header small,.bar span:nth-child(2){display:none}.control{margin-bottom:9px}
+  .row{width:100%}.row button:not(#count){flex:1;padding:7px 6px}.tool button{padding-inline:7px}#prompt{font-size:13px}.tag{font-size:11px;top:6px;left:6px}.right{left:auto;right:6px}article h2{font-size:21px}}
+@media(max-width:370px){.row button{font-size:12px}.row{gap:4px}.tool button{font-size:12px}#count{flex-basis:100%}.tabs button{padding:7px 8px}.control{gap:5px}}
+</style>
+<header>
+  <h1>河街逐栋校对　<small>酉阳老城</small></h1>
+  <div class="row"><span id="count"></span><button id="load">读入记录</button><button id="csv">导出 CSV</button><button class="primary" id="save">保存记录</button></div>
+  <input hidden type="file" accept=".json,application/json" id="read">
+</header>
+<div class="bar"><span>碧津桥　→</span><span>向北沿西岸　·　各段宽度按模型比例排列</span><span>巷口　↑ 北</span></div>
+<nav id="lots" aria-label="由碧津桥往北的十三段河街"></nav>
+<main>
+  <section>
+    <div class="control">
+      <div class="tabs"><button id="bank">东岸看楼</button><button id="lane">内街看铺</button></div>
+      <a id="live" target="_blank" rel="noopener noreferrer">本机漫游 ↗</a>
+    </div>
+    <figure id="view">
+      <img alt="河街实机画面" id="scene">
+      <div id="mask" hidden><div id="photoBox"><img alt="本机参考照片" id="photo"></div></div>
+      <span class="tag" id="left">实机</span><span class="tag right" id="right" hidden>本机实拍</span>
+      <div id="edge" hidden></div><input id="slide" type="range" value="50" min="0" max="100" aria-label="实机占比" hidden>
+      <div id="pick" hidden></div>
+    </figure>
+    <p id="prompt" role="status"></p>
+    <div class="tool">
+      <button id="add" class="primary">选取本机照片</button><input id="file" type="file" hidden accept="image/jpeg,image/png,image/webp">
+      <button id="align" disabled>两点对齐</button><button id="reset" disabled>重置对齐</button><button id="drop" disabled>移除实拍</button>
+    </div>
+    <details class="help"><summary>怎么校对和保存</summary>
+      <p>先选一段及其朝向，再选本机照片。选择「两点对齐」，在实机画面上点两个相距较远的同一立面角点，再在实拍上按相同顺序点两处。拖动分界线看差异。对齐只改变显示比例、旋转和位置，不能校正透视或量出真实尺寸。</p>
+      <p>每段下方两点依次表示临水面与内街。绿色表示相符，橙色表示需改，灰色表示待核。模型距离从桥中心线起算。编号仅供本项目辨认。</p>
+      <p>「保存记录」下载可继续填写的 JSON，CSV 便于汇总。内容仅保留在本页内存中，关闭前请保存。恢复时重新选择同一张实拍即可重用对齐。照片不会上传、嵌入或改写，表单中填写的信息会随记录导出。</p>
+    </details>
+  </section>
+  <article>
+    <h2><b id="code"></b><span id="aspect"></span></h2>
+    <div id="estimate" class="meta"></div><p id="cue"></p>
+    <form autocomplete="off" onsubmit="return false">
+      <label class="full">核对结果<select id="status"><option value="pending">未核对</option><option value="unsure">待核实</option><option value="revise">需要调整</option><option value="match">大致相符</option></select></label>
+      <label>实拍楼层<input id="floors" maxlength="36" placeholder="如 3 层带阁楼"></label>
+      <label>实拍窗列<input id="bays" maxlength="36" placeholder="如 4 列"></label>
+      <label class="full">拍摄时间和来源<input id="source" maxlength="220" placeholder="时间、拍摄方向、使用许可"></label>
+      <label class="full">现场笔记<textarea id="notes" maxlength="2800" rows="4" placeholder="哪段轮廓对得上？门窗、檐口、墙脚和临水距离有何差异？"></textarea></label>
+    </form>
+    <div class="next"><button id="prev">← 上一段</button><button id="next">下一段 →</button></div>
+  </article>
+</main>
+<footer><span>本机校对　/　2026.12.15　　13 段 · 26 个机位　　房屋和铺面仍有推演</span>
+  <span id="notice" role="status"></span>
+  <label>本机服务端口　<input id="port" type="number" min="1" max="65535" value="7197"></label>
+</footer>
+<script>
+const lots=/*FRAMES*/;
+const $=key=>document.getElementById(key),fields=['status','floors','bays','source','notes'];
+const sides=['bank','lane'],names={bank:'临水面',lane:'内街铺面'},schema='youyang.hejie/1';
+const photos=new Map(),lotButtons=[],note=$('notice');
+let current=0,side='bank',picks=null,dirty=false,ticket=0;
+const key=(i=current,s=side)=>lots[i].code+'-'+s;
+const list=lots.flatMap((lot,i)=>sides.map(s=>key(i,s)));
+let rows=Object.fromEntries(list.map(k=>[k,{status:'pending',floors:'',bays:'',source:'',notes:'',fit:null}]));
+const state=()=>rows[key()],entry=()=>photos.get(key());
+const feedback=message=>{$('prompt').textContent=message};
+for(const [i,lot] of lots.entries()){
+  const b=document.createElement('button');
+  b.textContent=lot.code;b.style.setProperty('--w',lot.width);
+  b.append(document.createElement('i'),document.createElement('i'));
+  b.onclick=()=>select(i,side);lotButtons.push(b);$('lots').append(b);
+}
+function count(){
+  let done=0;
+  lotButtons.forEach((b,i)=>sides.forEach((s,n)=>{
+    const status=rows[key(i,s)].status;
+    b.children[n].dataset.status=status;
+    if(status!=='pending')done++;
+  }));
+  $('count').textContent='已标记 '+done+' / '+list.length;
+}
+function link(){
+  const port=$('port').valueAsNumber;
+  if(!Number.isInteger(port)||port<1||port>65535){$('live').removeAttribute('href');return}
+  $('live').href='http://127.0.0.1:'+port+'/?house='+lots[current].code+'&side='+side;
+}
+$('port').oninput=link;
+function changed(){
+  dirty=true;note.textContent='有修改，关闭前请保存';
+}
+for(const field of fields)$(field).oninput=()=>{
+  state()[field]=$(field).value;changed();count();
+};
+function split(n){
+  $('view').style.setProperty('--cut',n+'%');
+  $('left').hidden=n<21;$('right').hidden=n>79;
+  $('edge').hidden=!!picks||n===0||n===100;
+}
+$('slide').oninput=()=>split(+$('slide').value);
+// The same width unit applies on both axes. The four samples define a
+// similarity only, never a survey transform or a building measurement.
+function transform(){
+  const fit=state().fit,im=entry();
+  const ready=!picks&&fit&&im&&fit.digest===im.digest;
+  const [a,b,x,y]=ready?fit.matrix:[1,0,0,0],w=$('view').getBoundingClientRect().width;
+  $('photoBox').style.transform='matrix('+[a,b,-b,a,x*w,y*w]+')';
+}
+function normal(){
+  picks=null;$('pick').hidden=true;$('pick').replaceChildren();
+  const im=entry(),fit=state().fit;
+  $('add').disabled=false;
+  $('mask').hidden=$('slide').hidden=$('drop').disabled=$('align').disabled=!im;
+  $('reset').disabled=!fit;
+  $('add').textContent=im?'更换实拍':'选取本机照片';$('align').textContent='两点对齐';
+  $('slide').value='50';split(im?50:100);transform();
+  if(im){
+    $('photo').src=im.url;
+    feedback(fit&&fit.digest===im.digest?'已对齐 · 拖动分界线看窗列和檐口差异。':'左侧为实机，右侧为实拍。点「两点对齐」校正取景。');
+  }else{
+    $('photo').removeAttribute('src');
+    feedback(fit?'保留了对齐数据。请重新选择同一张本机照片。':'可以直接记下差异，或选一张相同方向的实拍，拖动对照。');
+  }
+}
+function select(i,s){
+  ticket++;
+  current=(i+lots.length)%lots.length;side=s;
+  const lot=lots[current];
+  $('scene').src=lot[side];$('code').textContent=lot.code;$('aspect').textContent=names[side];
+  $('estimate').textContent='模型估算　桥北 '+lot.from.toFixed(2)+'–'+lot.to.toFixed(2)+' 米，面宽约 '+lot.width.toFixed(1)+' 米，'+lot.stories+' 层，临水侧 '+lot.bays+' 个窗间。';
+  $('cue').textContent=lot.cue;
+  for(const dir of sides)$(dir).setAttribute('aria-pressed',String(dir===side));
+  lotButtons.forEach((b,n)=>b.setAttribute('aria-current',String(n===current)));
+  const el=lotButtons[current],nav=$('lots');
+  nav.scrollLeft=el.offsetLeft-nav.offsetLeft+(el.clientWidth-nav.clientWidth)/2;
+  for(const field of fields)$(field).value=state()[field];
+  link();normal();count();
+}
+for(const dir of sides)$(dir).onclick=()=>select(current,dir);
+for(const [k,delta] of [['prev',-1],['next',1]])$(k).onclick=()=>select(current+delta,side);
+$('add').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const token=++ticket,url=URL.createObjectURL(f);
+  try{
+    if(!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error();
+    const im=new Image();im.src=url;await im.decode();
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),
+      n=>n.toString(16).padStart(2,'0')).join('');
+    if(ticket!==token){URL.revokeObjectURL(url);return}
+    if(entry())URL.revokeObjectURL(entry().url);
+    photos.set(key(),{url,digest,aspect:im.naturalWidth/im.naturalHeight});
+    if(state().fit&&state().fit.digest!==digest){state().fit=null;changed()}
+    normal();
+  }catch{
+    URL.revokeObjectURL(url);
+    if(ticket===token)feedback('无法打开。请在本机 Chrome 或 Edge 中选择 JPEG、PNG 或 WebP 图片。');
+  }
+};
+$('drop').onclick=()=>{
+  ticket++;if(entry())URL.revokeObjectURL(entry().url);photos.delete(key());
+  if(state().fit){state().fit=null;changed()}normal();
+};
+$('reset').onclick=()=>{state().fit=null;changed();normal()};
+function mark(){
+  const stage=picks.length;
+  $('pick').replaceChildren();$('pick').hidden=false;
+  for(const [k,[x,y]] of picks.slice(stage<2?0:2).entries()){
+    const dot=document.createElement('b');dot.className='dot';dot.textContent=k+1;
+    dot.style.left=x*100+'%';dot.style.top=y*1600/9+'%';$('pick').append(dot);
+  }
+  split(stage<2?100:0);transform();
+  feedback(['1 / 4　点实机画面上的第一个角点，如檐口左端。','2 / 4　点实机中同一立面的第二个角点。','3 / 4　点实拍上对应的第一个角点。','4 / 4　点实拍上对应的第二个角点。'][stage]);
+}
+$('align').onclick=()=>{
+  if(picks)return normal();
+  picks=[];$('slide').hidden=true;$('add').disabled=$('reset').disabled=true;
+  $('align').textContent='取消对齐';mark();
+};
+$('pick').onclick=e=>{
+  if(!picks)return;
+  const rect=$('view').getBoundingClientRect(),im=entry();
+  const p=[(e.clientX-rect.x)/rect.width,(e.clientY-rect.y)/rect.width];
+  if(picks.length>=2){
+    const w=Math.min(1,9/16*im.aspect),h=w/im.aspect;
+    if(Math.abs(p[0]-.5)>w/2||Math.abs(p[1]-9/32)>h/2)return feedback('请在实拍画面内选点。');
+  }
+  const prev=picks.at(-1);
+  if(picks.length%2&&Math.hypot(p[0]-prev[0],p[1]-prev[1])<.035)return feedback('两点太近。请把第二个角点选得远一些。');
+  picks.push(p);
+  if(picks.length<4)return mark();
+  const [[u,v],[w,h],[x,y],[r,s]]=picks;
+  const dx=r-x,dy=s-y,size=dx*dx+dy*dy;
+  const a=((w-u)*dx+(h-v)*dy)/size,b=((h-v)*dx-(w-u)*dy)/size;
+  state().fit={digest:im.digest,matrix:[a,b,u-a*x+b*y,v-b*x-a*y],points:picks};
+  changed();normal();
+};
+window.addEventListener('resize',transform);
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&picks){normal();return}
+  if(e.target.matches('input,select,textarea')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(current+(e.key==='ArrowLeft'?-1:1),side)}
+});
+function download(filename,type,content){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));a.download=filename;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+}
+const exportRows=()=>lots.flatMap((t,i)=>sides.map(s=>({
+  code:t.code,side:s,estimate:{from:t.from,to:t.to,width:t.width,stories:t.stories,bays:t.bays},
+  ...rows[key(i,s)]
+})));
+$('save').onclick=()=>{
+  const data={schema,version:'2026.12.15',entries:exportRows()};
+  download('河街校对记录.json','application/json',JSON.stringify(data,null,2));
+  dirty=false;note.textContent='已生成 JSON 记录，未附照片';
+};
+$('csv').onclick=()=>{
+  const quote=value=>{
+    const s=String(value);
+    return '"'+(/^\s*[=+\-@]/.test(s)?"'":'')+s.replaceAll('"','""')+'"';
+  };
+  const content=exportRows().map(({code,side,status,estimate:t,floors,bays,source,notes,fit})=>
+    [code,names[side],$('status').querySelector('option[value="'+status+'"]').textContent,t.from,t.to,t.width,t.stories,t.bays,floors,bays,source,notes,fit?'已标注':'']);
+  content.unshift(['模型段','视角','核对结果','模型南端 m','模型北端 m','模型面宽 m','模型楼层','模型窗间','实拍楼层','实拍窗列','来源和授权','现场笔记','对齐']);
+  download('河街校对汇总.csv','text/csv;charset=utf-8','\ufeff'+content.map(r=>r.map(quote).join(',')).join('\r\n'));
+};
+$('load').onclick=()=>$('read').click();
+$('read').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    if(file.size>1000000)throw Error();
+    const payload=JSON.parse(await file.text());
+    if(payload.schema!==schema||!Array.isArray(payload.entries)||payload.entries.length!==list.length)throw Error();
+    const next=Object.create(null);
+    for(const row of payload.entries){
+      const k=row.code+'-'+row.side;
+      if(!list.includes(k)||next[k])throw Error();
+      next[k]={fit:null};
+      for(const field of fields){
+        const v=row[field];
+        if(typeof v!=='string'||(field==='status'?![...$('status').options].some(o=>o.value===v):v.length>$(field).maxLength))throw Error();
+        next[k][field]=v;
+      }
+      if(row.fit){
+        const {digest,matrix,points}=row.fit;
+        const vec=(t,n)=>Array.isArray(t)&&t.length===n&&t.every(x=>Number.isFinite(x)&&Math.abs(x)<64);
+        if(typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest)||!vec(matrix,4)||
+          !Array.isArray(points)||points.length!==4||!points.every(t=>vec(t,2)))throw Error();
+        next[k].fit={digest,matrix,points};
+      }
+    }
+    if(dirty&&!confirm('读入后会替换当前未保存的笔记，继续吗？'))return;
+    rows=next;dirty=false;
+    for(const [k,im] of photos){if(rows[k].fit?.digest!==im.digest){URL.revokeObjectURL(im.url);photos.delete(k)}}
+    select(current,side);note.textContent='已读入 26 条记录';
+  }catch{note.textContent='没有读入，请选择本页导出的完整 JSON 记录。'}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+select(0,'bank');
+</script>
+</html>

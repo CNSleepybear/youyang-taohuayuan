@@ -22,9 +22,9 @@ function crown(b,rand,p,r,c,count) {
     sprig(b,q,w,h,k,a+rand(-1.4,1.4),rand(-r*.68,r*.68),tone(rand(.77,1.22),c));
   }
 }
-function tree(yard,rand,x,y,s,size,species) {
+export function tree(yard,rand,x,y,s,size,species) {
   const b=yard.get('leaves',s),wood=yard.get('bark',s);
-  const c=species===1?[1.67,1.11,.56]:species===2?[.39,.62,.56]:[.68,.88,.69];
+  const c=species===1?[1.67,1.11,.56]:species===2?[.39,.62,.56]:species===3?[2.8,.56,.9]:[.68,.88,.69];
   const base=[x,y-.5,s],a=rand(-.16,.16),bent=add(base,[a*size*.3,size*.32,0]);
   const center=add(bent,[a*size,.32*size,rand(-.09,.09)*size]);
   wood.pole(base,bent,size*.027,size*.019,tone(.73),8);
@@ -56,7 +56,40 @@ function reed(yard,rand,x,s,n,h) {
     }
   }
 }
-export function plant(yard){
+export function hillside(yard,ledges){
+  const rand=rng(1171);
+  for(const {x,y,s,trees,crest,vine} of ledges){
+    // Orient each cluster across the valley, with two different branches.
+    // Looking steeply up a receding slope used to expose edge-on crowns.
+    const axis=Math.atan((s<90?-3-x:6-x)/(s<90?s+44:s-215));
+    if(vine){
+      const r=rand(.81,2.91),b=yard.get('leaves',s);
+      const c=tone(rand(.59,1.13),[.64,.83,.49]);
+      const a=axis+rand(-.43,.43),lean=vine*rand(.48,1.42);
+      sprig(b,[x-sin(a)*lean,y-r,s+cos(a)*lean],1.22*r,r,9,a,-lean,c);
+      const edge=smooth(23,39,y);
+      const angle=axis+rand(-.57,.57)*(1.-.72*edge);
+      sprig(b,[x,y-.14,s],(1.53-.62*edge)*r,(.84+.49*edge)*r,edge>.61?0:1,
+        angle,vine*rand(.13,.76)*(1.-.6*edge),tone(.73,c));
+      continue;
+    }
+    const h=rand(2.2,5.9)*(.73+.56*trees)*(crest?.78:1);
+    const leafy=rand()<.47;
+    const tint=tone(rand(.65,1.28),leafy?[.44,.72,.51]:[.49,.7,.64]);
+    const b=yard.get('leaves',s);
+    const angle=rand(-.72,.72);
+    const p=[x,y-h*.239,s];
+    const w=h*rand(.79,1.27);
+    sprig(b,p,w,h,leafy?1:0,axis+angle,rand(-.16,.16)*h,tint);
+    if(!crest && rand()<.64){
+      sprig(b,p,w*.89,h*.84,1,axis-angle*.89,rand(-.19,.19)*h,tone(.87,tint));
+    }
+    if(!crest && rand()<.006)tree(yard,rand,x,y,s,h*1.59,leafy?0:2);
+  }
+  yard.flush();
+}
+export function plant(yard,ledges){
+  hillside(yard,ledges);
   const rand=rng(41491);
   const hedge=(x,y,s,r,amount=12)=>crown(yard.get('leaves',s),rand,[x,y,s],r,[.56,.76,.66],amount);
   for(const side of [-1,1]){
@@ -104,7 +137,8 @@ export function plant(yard){
   }
   for(let i=0;i<105;i++){
     const front=i<40,s=front?rand(-76,-55):rand(260,283);
-    const x=rand(-64,71);
+    let x=rand(-64,71);
+    if(front&&Math.abs(x)<24)x+=x<0?-26:26;
     if(!front&&Math.abs(x-10)<17)continue;
     tree(yard,rand,x,rand(.5,6),s,rand(7,21),rand()<.12?1:0);
     hedge(x,2,s,rand(3.1,6.2),21);

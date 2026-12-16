@@ -1,0 +1,241 @@
+@font-face{font-family:TownTitle;src:url(town.ttf) format('truetype');font-display:swap}
+h1,.title{font-family:TownTitle,MaShan,var(--serif)}
+h1{font-size:clamp(76px,min(8.8vw,15.8vh),155px);letter-spacing:.01em}
+#heading p{letter-spacing:.39em;margin-left:.32em}
+#shade{background:linear-gradient(180deg,#08141a60,transparent 24%,transparent 53%,#05101766),radial-gradient(73% 97% at 7% 77%,#020a0cb8,transparent 74%)}
+.nearby{display:flex;align-items:center;gap:1.3em;margin:15px 0 0 .91em}
+.nearby button,.nearby #caveStart{margin:0;font-size:14px;letter-spacing:.16em;padding:10px 0;color:#f7eddbdf}
+.nearby button:hover,.nearby #caveStart:hover{color:var(--gold)}
+.nearby i{height:12px;width:1px;background:#f6ead17d}
+#station svg{width:19px;color:var(--gold)}
+#period,#location{position:absolute;display:flex;align-items:center;gap:9px;font:14px var(--serif);letter-spacing:.12em}
+#period{top:calc(4.8vh + 62px);left:var(--x)}
+#period button{letter-spacing:inherit;gap:9px;border-radius:22px;border:1px solid #e6e1cc50;padding:11px 16px;background:#0914194d;backdrop-filter:blur(11px)}
+#period button:is(:hover,[aria-pressed=true]){background:#eddab7;color:#1b2423;text-shadow:none}
+#period svg,#location svg{width:17px;height:17px}
+#reframe{background:#0a151aca}
+.house #current:before{content:"H"}
+.house #houseSide{color:#152422;background:#f3e3c8;text-shadow:none}
+.house #houseSide:hover{background:#fff3de}
+.album #world{object-fit:contain;background:#121a1c}
+.album :is(#travel,#joystick){display:none}
+.album #period button[aria-pressed=false]{background:#14201fd9}
+.album #period #lensChange{background:#14201fd9}
+.album #period #lensChange:hover{color:#ffe2a3;border-color:#eed5a2}
+.album :is(.tools button,.round){background:#0b171bbb}
+.album :is(.tools button,.round):hover{background:#243a3edb}
+.album #location,.album #station,.album #home{text-shadow:0 1px 5px #071215,0 0 10px #071215}
+body.album #shade{background:linear-gradient(#081418ac,transparent 21%,transparent 78%,#0613179e)}
+#location{top:calc(max(4.8vh,env(safe-area-inset-top)) + 13px);left:calc(var(--x) + 108px);color:#fff4dddc}
+#location:before{content:'';width:1px;height:15px;background:#f8ebc569;margin-right:12px}
+#location svg{color:var(--gold)}
+nav #stops{width:min(566px,91vw);max-height:none;height:min(588px,72vh);display:flex;flex-flow:column;overflow:hidden;padding:20px 24px 17px;background:#071618ec;border-color:#e6d8b63b}
+#stops .atlasTitle,#stops .atlasFoot,#routes,.atlasPages{display:flex;align-items:center;justify-content:space-between}
+#stops .atlasTitle{font:21px var(--serif);letter-spacing:.16em}
+#stops #closeGuide{width:34px;height:34px;padding:5px;justify-content:center}
+#routes{margin:13px 0 16px;gap:6px;padding-bottom:11px;border-bottom:1px solid #e7dcb63d}
+#routes button{justify-content:center;font:14px var(--serif);letter-spacing:.12em;padding:8px 0;color:#dbddd4}
+#routes button[aria-pressed=true]{background:#deca9d25;color:#ffe0a6}
+#routes button:hover{color:#ffe2a1}
+.atlasPages{flex:1;min-height:0;gap:10px;align-items:stretch}
+#sketch{flex:1;position:relative;min-height:0;min-width:0}
+#sketch svg{position:absolute;inset:0;display:block;width:100%;height:100%;stroke:none;overflow:visible}
+#sketch [data-pin]{cursor:pointer}
+#sketch circle{fill:#d6bf92}
+#sketch text{font:10.4px var(--serif);fill:#e7e2ce;letter-spacing:.05em}
+#sketch .roads{stroke:#b6c8bc61;stroke-width:3}
+#sketch .water{stroke:#588e934a;stroke-width:21}
+#sketch .creek{stroke:#97cebd;stroke-width:1.6;stroke-dasharray:2 3}
+#sketch .bridge{text-anchor:middle;font-size:9.7px;fill:#bcd0c9;paint-order:stroke;stroke:#122125;stroke-width:2px}
+#sketch .north{fill:#e4d7b8}
+#sketch .rail{stroke:#ffc575;stroke-width:2;display:none}
+#sketch .on{display:block}
+#sketch #where{pointer-events:none}
+#sketch [data-pin]:hover text{fill:#ffc575}
+#places{width:45%;overflow:auto;scrollbar-width:thin;scrollbar-color:#deceb25e transparent;padding:0 10px 0 15px;border-left:1px solid #d9d4b926;overscroll-behavior:contain}
+#places h2{font:12px var(--serif);color:var(--gold);letter-spacing:.18em;margin:17px 0 6px 11px}
+#places h2:first-child{margin-top:2px}
+#places button{font-size:15px;letter-spacing:.12em;padding:11px;white-space:nowrap}
+#places button small{margin-right:1.2em}
+#stops .atlasFoot{margin-top:16px;padding-top:12px;border-top:1px solid #e6d8b62e;gap:6px}
+.atlasCredit{text-align:center;color:#cdd6c9bd;font:11px var(--serif);margin:4px 0 0}
+.atlasCredit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#stops .atlasFoot button{width:auto;color:#f7dca4;padding:9px 6px;gap:6px;font-size:14px;letter-spacing:.07em;white-space:nowrap;justify-content:center}
+#memory svg,#teaStart svg{width:18px;height:18px}
+@media(max-width:540px){
+  #stops .atlasFoot{flex-wrap:wrap}
+  .atlasCredit{font-size:10px}
+}
+@media(max-width:890px){
+  h1{font-size:min(10.5vw,16vh)}
+  #location{top:calc(3.2vh + 10px);left:calc(var(--x) + 85px);font-size:13px}
+  #period{top:calc(3.2vh + 49px);font-size:13px}
+  #period button{padding:9px 13px}
+  #station{gap:7px}#station i{width:22px}#station #spot{margin:0 4px 0 2px}
+  #travel #seek{width:12vw}
+}
+@media(max-width:680px) and (orientation:portrait){
+  h1{font-size:18vw}
+  #heading p{letter-spacing:.26em}
+  .nearby{margin-left:.44em;margin-top:12px}
+  .nearby button,.nearby #caveStart{font-size:13px}
+  nav #stops{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);height:min(640px,82vh);padding:13px 14px}
+  .atlasPages{gap:0}
+  #sketch{padding:0 9px 0 0}
+  #sketch .bridge{font-size:12px}
+  #sketch text{font-size:12.8px}
+  #places{width:48%;padding:0 1px 0 6px}
+  #places button{font-size:13px;letter-spacing:.045em;padding:12px 6px}
+  #places button small{font-size:11px;margin-right:8px}
+  #places h2{margin-left:6px}
+  #stops .atlasFoot button{font-size:12px;gap:4px;letter-spacing:.03em;padding:11px 4px}
+  #stops .atlasFoot{gap:0}
+  #period{top:calc(max(3.2vh,env(safe-area-inset-top)) + 51px)}
+  #location{display:none}
+  #travel #seek{width:auto}
+  #spot{font-size:14px;letter-spacing:.1em}
+  nav #station{gap:7px}
+  #station i{width:17px}
+}
+@media(max-height:540px){
+  .nearby{margin-top:3px}
+  #period{top:calc(3vh + 44px);font-size:12px}
+  #period button{padding:7px 11px}
+  nav #stops{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);height:93vh;padding:10px 15px 8px}
+  #stops .atlasTitle{font-size:17px}
+  #routes{padding-bottom:5px;margin:0 0 6px}
+  #stops .atlasFoot{margin-top:5px;padding-top:2px}
+  #places button{font-size:13px;padding:9px}
+  #stops .atlasFoot button{font-size:12px;padding:7px 4px}
+  #heading .actions{margin-top:16px}
+}
+@media(max-height:390px){
+  h1{font-size:14vh}
+  #period{left:auto;right:var(--x)}
+  .nearby button,.nearby #caveStart{font-size:12px}
+}
+@media(max-width:467px){
+  #stops .atlasFoot{flex-wrap:nowrap}
+  #stops .atlasFoot button{flex:1;padding-inline:1px;letter-spacing:0}
+  #stops .atlasFoot svg,#memory span{display:none}
+  #stops .atlasFoot #memory{flex:.758}
+}
+@media(max-width:374px){
+  .house #period button{padding:10px 12px;font-size:12px;letter-spacing:.06em}
+  .album #period{gap:5px}
+  .album #period button{padding:10px 9px;gap:4px;font-size:12px;letter-spacing:.045em}
+  .album #period svg{width:14px}
+  #station svg,#station i{display:none}
+  #station em:before{content:'/ ';font-size:12px}
+  .atlasCredit{font-size:9px}
+}
+
+/* Keep the route on paper at the left, with the directory independently
+   scrollable. At phone sizes the full sheet is one tap away. */
+nav #stops{width:min(671px,91vw);height:min(722px,78vh)}
+#stops .atlasTitle{font-size:18px;gap:7px;white-space:nowrap;letter-spacing:.1em}
+#stops .shortWalk{width:auto;gap:5px;font:14px var(--serif);letter-spacing:.045em;padding:9px 7px;color:#f7dca4;background:#e8c58716;white-space:nowrap;border:1px solid #d9d4b927;justify-content:center}
+#stops #bijinGuide{margin-left:auto}
+#stops .shortWalk[aria-pressed=true],#stops .shortWalk:hover{background:#deca9d30}
+#stops .shortWalk small{margin:0;font:12px var(--serif);letter-spacing:.04em;color:#e9daafbb}
+#stops .shortWalk+#enlargeGuide{margin-left:0}
+@media(max-width:751px){
+  #stops .shortWalk small{display:none}
+  #stops .shortWalk{padding-inline:9px}
+  #stops .atlasTitle{gap:7px;font-size:17px}
+}
+@media(max-width:590px){
+  #stops .atlasTitle{font-size:17px;gap:6px}
+  #stops .shortWalk{padding:8px;font-size:13px}
+  #heading .nearby{gap:2.65vw;margin-left:.6em}
+  #heading .nearby button{letter-spacing:.09em;font-size:clamp(12px,3.3vw,14px);white-space:nowrap}
+}
+@media(max-width:552px){
+  #stops .atlasTitle>span{display:none}
+  #stops #bijinGuide{margin-left:0}
+}
+@media(max-width:444px){
+  #stops .shortWalk{letter-spacing:.03em;padding-inline:6px}
+  #stops #enlargeGuide #mapMode{display:none}
+}
+@media(max-width:366px){
+  #stops .atlasTitle{gap:3px}
+  #stops .shortWalk{font-size:12px;padding-inline:3px}
+}
+#stops #enlargeGuide{margin-left:auto;width:auto;font:14px var(--serif);letter-spacing:.055em;gap:.43em;padding:8px 10px;color:var(--gold);border:1px solid #d9d4b933}
+#enlargeGuide svg{width:16px;height:16px}
+#sketch text{font-size:12.4px;letter-spacing:.02em}
+#sketch .bridge{font-size:11.9px}
+#sketch .leader{stroke:#d8c69f99;stroke-width:1}
+#sketch g[data-pin]{touch-action:manipulation}
+#sketch g[data-pin]:focus-visible{outline:1px solid #e9c383;outline-offset:3px}
+#sketch g[data-pin]:is(:hover,:focus-visible) text{fill:#ffc575}
+#stops .directory{display:flex;flex-flow:column;width:45%;min-height:0;min-width:0;
+  padding-left:17px;border-left:1px solid #d9d4b926}
+#stops .placeSearch{display:flex;gap:8px;flex:none;align-items:center;border:1px solid #d9d4b939;
+  border-radius:8px;padding:0 8px 0 12px;background:#06101366;color:#cdd5cd;margin-bottom:9px}
+#stops .placeSearch:focus-within{border-color:var(--gold)}
+#stops .placeSearch>svg{width:17px;height:17px}
+#stops #clearPlace{width:28px;height:31px;padding:6px}
+#clearPlace svg{width:16px;height:16px}
+#placeQuery{min-width:0;flex:1;width:0;background:none;color:var(--ivory);font:15px var(--serif);border:0;
+  padding:10px 0;letter-spacing:.055em;user-select:text;outline:none;appearance:none}
+#placeQuery::placeholder{color:#b3bdb6}
+#placeQuery::-webkit-search-cancel-button{display:none}
+#stops .directory #places{border:0;width:100%;padding:1px 6px 4px 1px;min-height:0;flex:1}
+#places button:focus-visible,#stops #directPlaces button:focus-visible{outline-offset:-1px}
+#results{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#directPlaces{padding-bottom:3px;max-height:57%;overflow-y:auto;overscroll-behavior:contain}
+#directPlaces.only{max-height:none;min-height:0;flex:1}
+#stops .directory #directPlaces.only+#places{display:none}
+#stops #directPlaces button{color:#f6da9d;font-size:14px;padding:9px 12px}
+#emptyPlaces{font-size:14px;letter-spacing:.05em;color:var(--muted);line-height:1.75;margin:0 9px auto}
+#places:has(>button:not([hidden]))+#emptyPlaces{display:none}
+#stops.expanded .directory{display:none}
+#stops.expanded #sketch{display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#deceb25e transparent;padding:0}
+#stops.expanded #sketch svg{position:static;display:block;width:min(100%,456px);height:auto;max-height:none;aspect-ratio:312/501;margin:auto}
+#stops.expanded #sketch text{font-size:13.1px}
+#stops.expanded #sketch .bridge{font-size:12.3px}
+@media(min-width:681px) and (min-height:541px){
+  nav #stops.expanded{height:min(829px,80vh)}
+}
+@media(max-width:680px) and (orientation:portrait),(max-height:540px){
+  #stops:not(.expanded) #sketch{display:none}
+  #stops .directory{width:100%;border:0;padding-left:0}
+  #places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:2px 5px}
+  #places h2{grid-column:1/-1;margin:10px 0 4px 6px}
+  #places button{white-space:normal;line-height:1.5;min-height:43px;text-align:left;font-size:14px;letter-spacing:.035em;padding:9px 5px}
+  #stops #places button small{margin-right:.688em;font-size:12px}
+  #stops #placeQuery{font-size:16px;padding:9px 0}
+  #stops #enlargeGuide{font-size:13px;padding:7px 10px}
+  #stops #directPlaces button{padding:8px}
+}
+@media(max-width:680px) and (orientation:portrait){
+  nav #stops{height:min(757px,86dvh);padding:15px}
+  #stops .atlasFoot{margin-top:9px;padding-top:7px}
+  #stops #routes{margin:11px 0 10px;padding-bottom:9px}
+  #stops:focus-within:has(#placeQuery:focus){max-height:var(--available,86dvh);top:var(--midpoint,50%)}
+}
+@media(max-height:540px){
+  nav #stops{height:94dvh}
+  #stops #placeQuery{padding:6px 0}
+  #stops .placeSearch{margin-bottom:4px}
+}
+@media(min-width:480px) and (max-height:540px){
+  #directPlaces.only{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  #stops #directPlaces.only button{min-height:30px;padding:5px 8px;letter-spacing:.08em}
+}
+@media(max-width:374px){
+  #stops.expanded .atlasPages{margin-inline:-9px}
+  #places button{font-size:13px}
+  #stops #places button small{font-size:11px;margin-right:6px}
+}
+
+#sketch [data-pin] text{pointer-events:bounding-box}
+#sketch g[data-pin].atStop text{fill:#ffda95}
+#sketch g[data-pin].atStop circle{stroke:#ffdfaa;stroke-width:1.6px}
+@media (pointer:coarse){
+  #stops.expanded #sketch [data-pin] text{stroke:#102024;paint-order:stroke;stroke-width:3px;pointer-events:all}
+  #stops.expanded #sketch [data-pin] text.bridge{stroke-width:2.6px}
+}
+

@@ -1,11 +1,36 @@
 {
-  "name": "youyang-dayou-cave",
+  "name": "youyang-taohuayuan",
+  "description": "Step inside Youyang, Chongqing — a walkable WebGL 2 reconstruction from the old town to Peach Blossom Spring.",
+  "license": "GPL-3.0-only",
+  "repository": "github:CNSleepybear/youyang-taohuayuan",
+  "homepage": "https://cnsleepybear.github.io/youyang-taohuayuan/",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node tools/serve.cjs 7187",
     "dev": "node tools/serve.cjs 7187",
     "bake": "node tools/bake.mjs",
-    "audit": "node tools/bake.mjs --audit"
+    "audit": "node tools/bake.mjs --audit",
+    "test": "node tools/traffic-test.mjs && node tools/crossing-test.mjs && node tools/walk-test.mjs && node tools/tenancy-test.mjs && node tools/hill-test.mjs && node tools/bijin-test.mjs && node tools/quay-test.mjs && node tools/quay-walk-test.mjs && node tools/gate-test.mjs && node tools/nanmen-test.mjs && node tools/ridge-test.mjs && node tools/pavement-test.mjs && node tools/passing-test.mjs",
+    "test:quay": "node tools/quay-test.mjs --sweep && node tools/quay-walk-test.mjs --sweep && node tools/bijin-browser.cjs --quay && node tools/bijin-browser.cjs --quay --mobile --rain",
+    "test:gate": "node tools/gate-test.mjs && node tools/gate-browser.cjs && node tools/rail-test.cjs --gate",
+    "test:nanmen": "node tools/nanmen-test.mjs && node tools/bijin-browser.cjs --gate && node tools/bijin-browser.cjs --gate --mobile --rain",
+    "test:bijin": "node tools/bijin-browser.cjs && node tools/bijin-browser.cjs --mobile --rain",
+    "test:photo": "node tools/bijin-photo.cjs",
+    "test:films": "node tools/films-test.cjs",
+    "test:release": "node tools/release-test.mjs",
+    "test:server": "node tools/server-test.cjs",
+    "test:light": "node tools/lighting-test.mjs",
+    "test:rain": "node tools/rain-test.cjs",
+    "test:traffic": "node tools/route-traffic-test.mjs",
+    "test:overpass": "node tools/overpass-test.mjs",
+    "test:rails": "node tools/rail-test.cjs",
+    "test:plaza": "node tools/pavement-test.mjs && node tools/passing-test.mjs && node tools/rail-test.cjs --plaza",
+    "test:recovery": "node tools/recovery-test.cjs && node tools/recovery-test.cjs --mobile",
+    "test:sound": "node tools/hearing.cjs",
+    "test:guide": "node tools/directory-test.cjs",
+    "test:town": "node tools/city-test.cjs",
+    "inspect": "node tools/inspect.cjs",
+    "inspect:watch": "node tools/inspect.cjs --watch"
   }
 }
